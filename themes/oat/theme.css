@@ -1,0 +1,27 @@
+:root {
+    --sk-page: var(--background);
+    --sk-surface: var(--card);
+    --sk-raised: var(--faint);
+    --sk-text: var(--foreground);
+    --sk-muted: var(--muted-foreground);
+    --sk-border: var(--border);
+    --sk-primary: var(--primary);
+    --sk-link: var(--primary);
+    --sk-info: light-dark(#1d5fbf, #7db0ff);
+    --sk-success: var(--success);
+    --sk-warning: var(--warning);
+    --sk-accent: light-dark(#7a3fb5, #c79bf2);
+    --sk-danger: var(--danger);
+    --sk-bar: #18181b;
+    --sk-on-bar: #fafafa;
+    --sk-code: #18181b;
+    --sk-radius: var(--radius-medium);
+    --sk-font: var(--font-sans);
+    --sk-mono: var(--font-mono);
+}
+/* Oat's red on its own tint is a hair too faint to read in the light scheme. */
+.errors-wrapper,
+.auth-container .errors {
+    display: block;
+    color: color-mix(in srgb, var(--danger), var(--foreground) 15%);
+}

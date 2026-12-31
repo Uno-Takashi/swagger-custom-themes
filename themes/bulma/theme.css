@@ -1,0 +1,38 @@
+:root {
+    --sk-page: var(--bulma-scheme-main);
+    --sk-surface: var(--bulma-scheme-main);
+    --sk-raised: var(--bulma-scheme-main-bis);
+    --sk-text: var(--bulma-text);
+    --sk-muted: color-mix(in srgb, var(--bulma-text-weak) 70%, var(--bulma-text-strong));
+    --sk-border: var(--bulma-border);
+    --sk-primary: var(--bulma-primary);
+    --sk-link: var(--bulma-link-text);
+    --sk-info: var(--bulma-link-on-scheme);
+    --sk-success: var(--bulma-success-on-scheme);
+    --sk-warning: var(--bulma-warning-on-scheme);
+    --sk-accent: var(--bulma-info-on-scheme);
+    --sk-danger: var(--bulma-danger-on-scheme);
+    --sk-bar: #14161a;
+    --sk-on-bar: #f3f4f6;
+    --sk-code: #14161a;
+    --sk-radius: var(--bulma-radius);
+    --sk-font: var(--bulma-family-primary);
+    --sk-mono: var(--bulma-family-code);
+}
+.btn.cancel:not(:hover),
+.btn.json-schema-form-item-remove:not(:hover) {
+    /* Its red for words on the page; the one of the outline is too faint to read. */
+    color: var(--bulma-danger-on-scheme);
+}
+/* Bulma's arrow is a turned square after the box of the select; the same lines as a picture. */
+select:not([multiple]) {
+    padding-inline-end: 2.5em;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--bulma-link) 50%),
+        linear-gradient(-45deg, transparent 50%, var(--bulma-link) 50%);
+    background-position:
+        right 1.4em center,
+        right 1.1em center;
+    background-repeat: no-repeat;
+    background-size: 0.32em 0.32em;
+}

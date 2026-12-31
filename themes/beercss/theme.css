@@ -1,0 +1,91 @@
+:root {
+    --font-icon: "Material Symbols Subset";
+    --sk-page: var(--surface);
+    --sk-surface: var(--surface-container-low);
+    --sk-raised: var(--surface-container);
+    --sk-text: var(--on-surface);
+    --sk-muted: var(--on-surface-variant);
+    --sk-border: var(--outline-variant);
+    --sk-primary: var(--primary);
+    --sk-link: var(--primary);
+    --sk-info: #1f5fa8;
+    --sk-success: #2e6b34;
+    --sk-warning: #855300;
+    --sk-accent: var(--tertiary);
+    --sk-danger: var(--error);
+    --sk-bar: #211f26;
+    --sk-on-bar: #e6e0e9;
+    --sk-code: #1d1b20;
+    --sk-radius: 0.5rem;
+    --sk-font: var(--font);
+    --sk-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@dark {
+    :root {
+        --sk-info: #a5c8ff;
+        --sk-success: #9dd49b;
+        --sk-warning: #ffb95c;
+    }
+}
+.btn.cancel,
+.btn.json-schema-form-item-remove {
+    border-color: var(--error);
+    color: var(--error);
+}
+/* Beer CSS draws the frame of a field around the element that holds it, which Swagger UI does not have. */
+input:not([type="checkbox"], [type="radio"], [type="file"]),
+textarea,
+select {
+    min-height: 2.5rem;
+    padding: 0.5rem 0.9375rem;
+    border: 0.0625rem solid var(--outline);
+    border-radius: 0.25rem;
+    outline: none;
+    background-color: transparent;
+}
+input:not([type="checkbox"], [type="radio"], [type="file"]):focus,
+textarea:focus,
+select:focus {
+    border: 0.125rem solid var(--primary) !important;
+    padding: 0.4375rem 0.875rem;
+}
+input.invalid,
+textarea.invalid,
+select.invalid {
+    border-color: var(--error) !important;
+}
+select:not([multiple]) {
+    appearance: none;
+    padding-inline-end: 2.5rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237a757f'%3E%3Cpath d='m7 10 5 5 5-5z'/%3E%3C/svg%3E")
+        no-repeat right 0.75rem center / 1.5rem;
+}
+select option {
+    background: var(--surface-container);
+}
+input[type="checkbox"] {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--primary);
+}
+.auth-container .wrapper > label,
+.servers > label {
+    color: var(--on-surface-variant);
+    font-size: 0.75rem;
+}
+.opblock-summary-method {
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.5rem;
+}
+.opblock,
+section.models {
+    border-radius: 0.75rem;
+}
+.modal-ux {
+    border: 0;
+    border-radius: 1.75rem;
+}
+.errors-wrapper,
+.auth-container .errors {
+    display: block;
+}

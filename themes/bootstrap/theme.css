@@ -1,0 +1,36 @@
+:root {
+    --sk-page: var(--bs-body-bg);
+    --sk-surface: var(--bs-body-bg);
+    --sk-raised: var(--bs-tertiary-bg);
+    --sk-text: var(--bs-body-color);
+    --sk-muted: var(--bs-secondary-color);
+    --sk-border: var(--bs-border-color);
+    --sk-primary: var(--bs-primary);
+    --sk-link: var(--bs-link-color);
+    --sk-info: var(--bs-primary);
+    --sk-success: var(--bs-success);
+    --sk-warning: var(--bs-warning);
+    --sk-accent: var(--bs-info);
+    --sk-danger: var(--bs-form-invalid-color);
+    --sk-bar: #212529;
+    --sk-on-bar: #f8f9fa;
+    --sk-code: #1a1d20;
+    --sk-radius: var(--bs-border-radius);
+    --sk-size: 0.9375rem;
+    --sk-font: var(--bs-body-font-family);
+    --sk-mono: var(--bs-font-monospace);
+}
+/* Red and grey can be read on white only. */
+.opblock-section-header .btn {
+    --bs-btn-bg: var(--bs-body-bg);
+}
+@dark {
+    /* Bootstrap leaves its outline buttons as they are in the dark scheme; on its dark body they are too faint to read. */
+    .btn:not(.execute, .cancel, .json-schema-form-item-remove, .auth-btn-wrapper .authorize) {
+        --bs-btn-color: var(--bs-secondary-text-emphasis);
+    }
+    .btn.cancel,
+    .btn.json-schema-form-item-remove {
+        --bs-btn-color: var(--bs-danger-text-emphasis);
+    }
+}

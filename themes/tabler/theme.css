@@ -1,0 +1,28 @@
+:root {
+    --sk-page: var(--tblr-body-bg);
+    --sk-surface: var(--tblr-bg-surface);
+    --sk-raised: var(--tblr-bg-surface-secondary);
+    --sk-text: var(--tblr-body-color);
+    --sk-muted: var(--tblr-secondary-color);
+    --sk-border: var(--tblr-border-color);
+    --sk-primary: var(--tblr-primary);
+    --sk-link: var(--tblr-link-color);
+    --sk-info: var(--tblr-primary);
+    --sk-success: var(--tblr-success);
+    --sk-warning: var(--tblr-warning);
+    --sk-accent: var(--tblr-purple);
+    --sk-danger: var(--tblr-danger);
+    --sk-bar: #182433;
+    --sk-on-bar: #f6f8fb;
+    --sk-code: #111a26;
+    --sk-radius: var(--tblr-border-radius);
+    --sk-size: var(--tblr-body-font-size);
+    --sk-font: var(--tblr-body-font-family);
+    --sk-mono: var(--tblr-font-monospace);
+}
+@dark {
+    :root {
+        --sk-code: #0c0c0c;
+        --sk-danger: color-mix(in srgb, var(--tblr-danger) 70%, #fff);
+    }
+}

@@ -1,0 +1,37 @@
+:root {
+    --sk-page: var(--background);
+    --sk-surface: var(--card);
+    --sk-raised: color-mix(in oklab, var(--muted) 50%, var(--background));
+    --sk-text: var(--foreground);
+    --sk-muted: var(--muted-foreground);
+    --sk-border: var(--border);
+    --sk-primary: var(--primary);
+    --sk-link: var(--foreground);
+    --sk-focus: var(--ring);
+    --sk-info: oklch(54.6% 0.215 262.9);
+    --sk-success: oklch(59.6% 0.145 163.2);
+    --sk-warning: oklch(66.6% 0.179 58.3);
+    --sk-accent: oklch(55.8% 0.24 293);
+    --sk-danger: var(--destructive);
+    --sk-bar: #18181b;
+    --sk-on-bar: #fafafa;
+    --sk-code: #18181b;
+    --sk-radius: calc(var(--radius) * 0.8);
+    --sk-font: ui-sans-serif, system-ui, sans-serif;
+    --sk-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.errors-wrapper,
+.auth-container .errors {
+    display: block;
+}
+/* Black links tell themselves from the words around them by a line only. */
+.info a,
+.opblock-tag .info__externaldocs a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+}
+/* Basecoat's red on its own tint is too faint to read. */
+.btn.cancel,
+.btn.json-schema-form-item-remove {
+    color: color-mix(in oklab, var(--destructive) 70%, var(--foreground));
+}

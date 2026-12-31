@@ -1,0 +1,1004 @@
+/*
+ * After the library: everything it has no component for, drawn with the few values a theme says about itself (`--sk-*`, set
+ * in themes/<name>/theme.css and listed in docs/configuration.md), and the arrangement of the parts.
+ */
+
+:root {
+    --sk-focus: var(--sk-link);
+    --sk-size: 0.875rem;
+    --sk-line: 1.5;
+    --sk-get: var(--sk-info);
+    --sk-post: var(--sk-success);
+    --sk-put: var(--sk-warning);
+    --sk-patch: var(--sk-accent);
+    --sk-delete: var(--sk-danger);
+    color-scheme: light;
+}
+@dark {
+    :root {
+        color-scheme: dark;
+    }
+}
+
+/* The page. `body` only where Swagger UI is in it. */
+:root:has(.swagger-ui),
+body:has(.swagger-ui) {
+    background: var(--sk-page);
+}
+.swagger-ui {
+    background: var(--sk-page);
+    color: var(--sk-text);
+    font-family: var(--sk-font);
+    font-size: var(--sk-size);
+    line-height: var(--sk-line);
+}
+
+/* The colours of the view for OpenAPI 3.1, by its own variables. */
+.swagger-ui {
+    --sui-color-json-schema-text: var(--sk-text);
+    --sui-color-json-schema-title: var(--sk-text);
+    --sui-color-json-schema-secondary: var(--sk-muted);
+    --sui-color-json-schema-extension: var(--sk-muted);
+    --sui-color-json-schema-muted: var(--sk-muted);
+    --sui-color-json-schema-prop-type: var(--sk-link);
+    --sui-color-json-schema-warning: var(--sk-danger);
+    --sui-color-json-schema-expand-deep: var(--sk-muted);
+    --sui-color-json-schema-border: var(--sk-border);
+    --sui-color-json-schema-background: transparent;
+    --sui-color-json-schema-constraint: var(--sk-raised);
+    --sui-color-json-schema-constraint-string: var(--sk-raised);
+    --sui-color-json-schema-constraint-text: var(--sk-text);
+    --sui-color-json-schema-dark-background: transparent;
+    --sui-color-json-schema-dark-text: var(--sk-text);
+    --sui-color-json-schema-dark-muted: var(--sk-muted);
+    --sui-color-json-schema-dark-link: var(--sk-link);
+    --sui-color-json-schema-dark-warning: var(--sk-danger);
+    --sui-color-json-schema-dark-prop-type: var(--sk-link);
+    --sui-color-json-schema-dark-constraint-string: var(--sk-raised);
+    --sui-color-json-schema-dark-constraint-text: var(--sk-text);
+}
+
+/* Words */
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+li,
+td,
+th,
+label,
+small,
+.info li,
+.info p,
+.info table,
+.info .title,
+.info .base-url,
+.opblock-tag,
+.opblock-tag small,
+.opblock-section-header h4,
+.opblock-section-header > label,
+.opblock-summary-description,
+.opblock-description-wrapper,
+.opblock-description-wrapper p,
+.opblock-external-docs-wrapper,
+.opblock-external-docs-wrapper p,
+.opblock-title_normal,
+.opblock-title_normal p,
+.response-col_status,
+.response-col_links,
+.responses-inner h4,
+.responses-inner h5,
+.parameter__name,
+.tab li,
+.scopes h2,
+.errors-wrapper hgroup h4,
+.modal-ux-content p,
+.modal-ux-content h4,
+.modal-ux-header h3,
+section.models h4,
+section.models h5,
+.servers-title,
+.schemes-title,
+.model-title {
+    font-family: inherit;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+li,
+.info li,
+.info p,
+.info table,
+.info .title,
+.opblock-tag,
+.opblock-section-header h4,
+.opblock-section-header > label,
+.opblock-summary-path,
+.opblock-summary-path__deprecated,
+.opblock-summary-operation-id,
+.opblock-description-wrapper,
+.opblock-description-wrapper p,
+.opblock-description-wrapper h4,
+.opblock-external-docs-wrapper,
+.opblock-external-docs-wrapper p,
+.opblock-external-docs-wrapper h4,
+.opblock-title_normal,
+.opblock-title_normal p,
+.response-col_status,
+.response-col_links,
+.responses-inner h4,
+.responses-inner h5,
+.parameter__name,
+.scheme-container .schemes > .schemes-server-container > label,
+.scopes h2,
+.modal-ux-content p,
+.modal-ux-content h4,
+.modal-ux-header h3,
+section.models h4,
+section.models h5,
+.model,
+.model-title,
+.markdown p,
+.markdown li,
+.markdown pre,
+.renderedMarkdown p,
+.renderedMarkdown li,
+.renderedMarkdown pre,
+table.model tr.description,
+.checkbox,
+.checkbox p {
+    color: inherit;
+}
+.opblock-tag small,
+.opblock-summary-description,
+.parameter__type,
+.parameter__in,
+.parameter__extension,
+.response__extension,
+.response-undocumented,
+.response-col_links .response-undocumented,
+.response-col_status .response-undocumented,
+.response-control-media-type__title,
+.response-control-media-type__accept-message,
+.response-control-examples__title,
+.info .base-url,
+.model .property,
+.model .property.primitive,
+.model .external-docs,
+table.model tr.description,
+table.model tr.extension,
+.prop-format,
+.prop-enum,
+table.headers .header-example,
+.errors-wrapper .errors small,
+span.token-string,
+span.token-not-formatted {
+    color: var(--sk-muted);
+}
+.parameter__type,
+.parameter__in,
+.parameter__extension,
+.parameter__deprecated,
+.response__extension,
+.response-undocumented,
+.opblock-summary-path,
+.opblock-summary-path__deprecated,
+.opblock-summary-operation-id,
+.model,
+.info .base-url,
+.info .base-url p,
+.prop-type,
+.prop-format,
+textarea,
+.markdown code,
+.renderedMarkdown code,
+.servers .computed-url code,
+.json-schema-2020-12-property .json-schema-2020-12__title,
+.json-schema-2020-12__attribute,
+.json-schema-2020-12__constraint {
+    font-family: var(--sk-mono);
+}
+.parameter__type,
+.parameter__in,
+.parameter__extension,
+.parameter__deprecated,
+.model {
+    font-weight: 400;
+}
+.prop-type {
+    color: var(--sk-link);
+}
+.parameter__deprecated,
+.parameter__name.required span,
+.parameter__name.required::after,
+table.model tr.property-row .star,
+.model-deprecated-warning,
+.download-url-wrapper .failed,
+.filter .failed {
+    color: var(--sk-danger);
+}
+a:not(.nostyle, .btn, .topbar a),
+.info a,
+.scopes h2 a {
+    color: var(--sk-link);
+}
+.info a:hover {
+    color: var(--sk-link);
+    text-decoration: underline;
+}
+.renderedMarkdown a,
+.markdown a,
+.info__extdocs {
+    text-decoration: underline;
+}
+.markdown code,
+.renderedMarkdown code,
+.servers .computed-url code {
+    padding: 0.125rem 0.375rem;
+    border-radius: calc(var(--sk-radius) / 2);
+    background: var(--sk-raised);
+    color: inherit;
+    font-size: 0.9em;
+    font-weight: 400;
+}
+.markdown pre,
+.renderedMarkdown pre {
+    padding: 0.75rem 1rem;
+    border-radius: var(--sk-radius);
+    background: var(--sk-raised);
+}
+.markdown pre code,
+.renderedMarkdown pre code {
+    padding: 0;
+    background: none;
+}
+.model .deprecated span,
+.model .deprecated td {
+    color: var(--sk-muted) !important;
+}
+.model-box.deprecated {
+    opacity: 1;
+}
+
+/* Icons */
+.arrow,
+.expand-operation,
+.expand-methods svg,
+.opblock-control-arrow,
+.models-control svg,
+.authorization__btn,
+.authorization__btn svg,
+.close-modal svg,
+.json-schema-2020-12-accordion__icon svg {
+    color: var(--sk-muted);
+    fill: currentColor;
+}
+.authorization__btn {
+    padding: 0 0.625rem;
+}
+.expand-operation,
+.opblock-control-arrow,
+.close-modal,
+.authorization__btn {
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    border-radius: calc(var(--sk-radius) / 2);
+    background: none;
+    cursor: pointer;
+}
+.model-toggle::after {
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z'/%3E%3C/svg%3E")
+        center / contain no-repeat;
+}
+
+/* What has the keyboard */
+a:focus-visible,
+.opblock-summary-control:focus-visible,
+.opblock-control-arrow:focus-visible,
+.expand-operation:focus-visible,
+.authorization__btn:focus-visible,
+.models-control:focus-visible,
+.model-box-control:focus-visible,
+.close-modal:focus-visible,
+.tablinks:focus-visible,
+.view-line-link button:focus-visible,
+.copy-to-clipboard button:focus-visible,
+.download-contents:focus-visible,
+.dark-mode-toggle button:focus-visible,
+.json-schema-2020-12-accordion:focus-visible,
+.json-schema-2020-12-expand-deep-button:focus-visible,
+.highlight-code pre:focus-visible,
+pre.microlight:focus-visible {
+    outline: 2px solid var(--sk-focus);
+    outline-offset: 2px;
+}
+.opblock-summary-control:focus:not(:focus-visible),
+.model-box-control:focus:not(:focus-visible),
+.models-control:focus:not(:focus-visible) {
+    outline: none;
+}
+.swagger-ui__skip-link:focus {
+    border-color: var(--sk-border);
+    border-radius: var(--sk-radius);
+    background: var(--sk-surface);
+    color: var(--sk-link);
+}
+
+/* The bar with the address of the document. Its logo is white, so the bar is dark in both schemes. */
+.topbar {
+    padding: 0.625rem 0;
+    background: var(--sk-bar);
+    color: var(--sk-on-bar);
+}
+.topbar a,
+.topbar .download-url-wrapper .select-label {
+    color: inherit;
+    font-family: inherit;
+}
+.topbar .topbar-wrapper {
+    align-items: center;
+}
+.topbar .download-url-wrapper {
+    flex: 1 1 16rem;
+    gap: 0.5rem;
+    width: auto;
+}
+.topbar .download-url-wrapper input[type="text"],
+.topbar .download-url-wrapper .select-label select {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    background-color: var(--sk-surface);
+    color: var(--sk-text);
+}
+.topbar .dark-mode-toggle {
+    margin: 0;
+    opacity: 1;
+}
+.topbar .dark-mode-toggle button {
+    display: grid;
+    place-items: center;
+    min-width: 2rem;
+    min-height: 2rem;
+    cursor: pointer;
+}
+.topbar .dark-mode-toggle button svg {
+    fill: var(--sk-on-bar);
+}
+.topbar :focus-visible {
+    outline-color: var(--sk-on-bar);
+}
+
+/* What the API is */
+.info {
+    margin: 2.5rem 0 2rem;
+}
+.info .title {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+.info .title small,
+.info .title small.version-stamp {
+    top: 0;
+    margin-inline-start: 0.5rem;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--sk-border);
+    border-radius: 99rem;
+    background: var(--sk-raised);
+    color: var(--sk-text);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+.info .title small pre {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-family: inherit;
+}
+.info li,
+.info p,
+.info table,
+.info a {
+    font-family: inherit;
+    font-size: inherit;
+}
+.renderedMarkdown table {
+    width: auto;
+    margin-block: 1rem;
+}
+
+/* Fields are as wide as their places; those of a parameter have a limit below. */
+input:not([type="checkbox"], [type="radio"]),
+textarea,
+select {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+.content-type-wrapper select,
+.examples-select select {
+    width: auto;
+}
+
+/* Servers and the button for signing in */
+.scheme-container {
+    margin: 0 0 1.5rem;
+    padding: 1.25rem 0;
+    border-block: 1px solid var(--sk-border);
+    background: var(--sk-surface);
+    box-shadow: none;
+}
+.scheme-container .schemes > .schemes-server-container > label,
+.servers > label {
+    margin: 0;
+}
+.servers > label select,
+.scheme-container .schemes > .schemes-server-container > label select {
+    width: auto;
+    min-width: 8rem;
+    max-width: 100%;
+    text-transform: none;
+}
+.schemes-server-container,
+.schemes-server-container > div,
+.servers,
+.servers > label {
+    min-width: 0;
+    max-width: 100%;
+}
+.servers-title,
+.schemes-title {
+    font-size: inherit;
+    font-weight: 600;
+}
+.servers table td {
+    padding-block: 0.25rem;
+}
+.servers .computed-url {
+    margin: 1rem 0;
+}
+.auth-wrapper .authorize,
+.scheme-container .schemes .auth-wrapper .authorize {
+    margin: 0;
+}
+.btn {
+    align-items: center;
+    justify-content: center;
+}
+.btn.authorize {
+    display: inline-flex;
+    gap: 0.5rem;
+}
+.btn.authorize span {
+    float: none;
+    padding: 0;
+}
+.btn.authorize svg {
+    color: inherit;
+    fill: currentColor;
+}
+.filter .operation-filter-input {
+    margin: 0 0 1.5rem;
+}
+
+/* A tag with its operations */
+.opblock-tag {
+    padding: 0.625rem 0.5rem;
+    border-color: var(--sk-border);
+    font-size: 1.375rem;
+    font-weight: 600;
+}
+.opblock-tag:hover,
+section.models h4:hover {
+    background: var(--sk-raised);
+}
+.opblock-tag small {
+    font-family: inherit;
+    font-size: var(--sk-size);
+}
+
+/* An operation */
+.opblock {
+    --sk-method: var(--sk-muted);
+    margin: 0 0 0.625rem;
+    padding: 0;
+    overflow: clip;
+    gap: 0;
+}
+.opblock-get {
+    --sk-method: var(--sk-get);
+}
+.opblock-post {
+    --sk-method: var(--sk-post);
+}
+.opblock-put {
+    --sk-method: var(--sk-put);
+}
+.opblock-patch {
+    --sk-method: var(--sk-patch);
+}
+.opblock-delete {
+    --sk-method: var(--sk-delete);
+}
+.opblock.opblock-deprecated {
+    --sk-method: var(--sk-muted);
+    opacity: 1;
+}
+.opblock .opblock-summary {
+    padding: 0.5rem;
+}
+.opblock .opblock-summary:hover {
+    background: var(--sk-raised);
+}
+.opblock.is-open .opblock-summary {
+    border-color: var(--sk-border);
+}
+.opblock .opblock-summary-method {
+    align-items: center;
+    justify-content: center;
+    min-width: 5.5rem;
+    font-weight: 600;
+    text-shadow: none;
+}
+.opblock .opblock-summary-path,
+.opblock .opblock-summary-path__deprecated {
+    font-size: var(--sk-size);
+}
+.opblock .opblock-summary-path a {
+    color: inherit;
+}
+.opblock .opblock-summary-description {
+    font-size: inherit;
+}
+.opblock .opblock-section-header {
+    min-height: 3.25rem;
+    padding: 0.5rem 1.25rem;
+    border-block-end: 1px solid var(--sk-border);
+    background: var(--sk-raised);
+    box-shadow: none;
+}
+.opblock .opblock-section-header h4 {
+    font-size: 1rem;
+    font-weight: 600;
+}
+.opblock .tab-header .tab-item.active h4 span::after {
+    background: var(--sk-primary);
+}
+.opblock-description-wrapper,
+.opblock-external-docs-wrapper,
+.opblock-title_normal,
+.opblock-description-wrapper p,
+.opblock-external-docs-wrapper p,
+.opblock-title_normal p {
+    font-size: inherit;
+}
+.opblock-description-wrapper h4,
+.opblock-external-docs-wrapper h4,
+.opblock-title_normal h4,
+.responses-inner h4,
+.responses-inner h5 {
+    font-size: inherit;
+    font-weight: 600;
+}
+.try-out.btn-group,
+.btn-group {
+    gap: 0.5rem;
+}
+.execute-wrapper .btn {
+    box-sizing: border-box;
+    width: 100%;
+    margin-inline: 0;
+}
+.btn-group .btn.execute,
+.btn-group .btn.btn-clear {
+    flex: 1;
+}
+
+/* Tables: the columns are Swagger UI's */
+table.parameters td,
+table.responses-table td {
+    vertical-align: top;
+    white-space: normal;
+}
+table.parameters thead th,
+table.parameters thead td,
+table.responses-table thead td,
+table.headers th {
+    border-color: var(--sk-border);
+    color: var(--sk-muted);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+}
+table.headers td {
+    font-size: inherit;
+    font-weight: 400;
+}
+.table-container,
+.responses-inner {
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+}
+.parameters-col_name {
+    min-width: 8rem;
+}
+.parameters-col_description,
+.response-col_description {
+    width: 99%;
+}
+.parameters-col_description .renderedMarkdown + *,
+.parameters-col_description .renderedMarkdown ~ select {
+    margin-block-start: 0.375rem;
+}
+.parameters-col_description input:not([type="checkbox"], [type="radio"]),
+.parameters-col_description select {
+    width: 100%;
+    max-width: 24rem;
+}
+.parameter__name {
+    font-size: inherit;
+    font-weight: 600;
+}
+.parameter__name.required::after {
+    font-size: 0.6875rem;
+}
+.parameter__type,
+.parameter__in,
+.parameter__deprecated,
+.model,
+.prop-format {
+    font-size: 0.8125rem;
+}
+.opblock-body textarea,
+.body-param textarea {
+    min-height: 15rem;
+}
+.response-control-media-type--accept-controller select {
+    border-color: var(--sk-success);
+}
+.response-control-media-type__title,
+.response-control-examples__title,
+.response-control-media-type__accept-message {
+    font-size: 0.75rem;
+}
+select[multiple] {
+    display: block;
+    height: auto;
+    padding: 0.25rem;
+    background-image: none;
+}
+select[multiple] option {
+    padding: 0.125rem 0.5rem;
+}
+
+/* Swagger UI hides the checkboxes and paints squares; these are the real ones, which the keyboard reaches too. */
+input[type="checkbox"] {
+    flex: none;
+}
+.checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+}
+.checkbox input[type="checkbox"] + label {
+    flex: 1;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+.checkbox input[type="checkbox"] + label > .item {
+    display: none;
+}
+.checkbox p {
+    font-family: inherit;
+    font-style: normal;
+}
+.parameter__empty_value_toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: inherit;
+}
+.parameter__empty_value_toggle.disabled {
+    opacity: 1;
+    color: var(--sk-muted);
+}
+.parameter__empty_value_toggle input {
+    margin: 0;
+}
+
+/* Example value | Schema */
+.tab {
+    gap: 1rem;
+    margin: 0 0 0.75rem;
+    border-block-end: 1px solid var(--sk-border);
+}
+.tab li,
+.tab li:first-of-type {
+    min-width: 0;
+    padding: 0;
+    color: var(--sk-muted);
+    font-size: inherit;
+}
+.tab li:first-of-type::after {
+    content: none;
+}
+.tab li button.tablinks {
+    margin-block-end: -1px;
+    padding: 0.375rem 0.125rem;
+    border-block-end: 2px solid transparent;
+    cursor: pointer;
+}
+.tab li.active {
+    color: var(--sk-text);
+    font-weight: 600;
+}
+.tab li.active button.tablinks {
+    border-color: var(--sk-primary);
+}
+
+/* Code is light on dark in both schemes: Swagger UI writes the colours of its words into the page. */
+.opblock-body pre.microlight,
+.opblock .opblock-body pre.microlight,
+.highlight-code > .microlight,
+.responses-inner .curl,
+textarea.curl {
+    padding: 0.75rem 1rem;
+    border-radius: var(--sk-radius);
+    background: var(--sk-code) !important;
+    color: #f4f4f5 !important;
+    font-family: var(--sk-mono);
+    font-size: 0.8125rem;
+    font-weight: 400;
+}
+.copy-to-clipboard,
+.download-contents {
+    border-radius: calc(var(--sk-radius) / 2);
+    background: #52525b;
+}
+.copy-to-clipboard:active,
+.copy-to-clipboard:hover,
+.download-contents:hover {
+    background: #71717a;
+}
+.download-contents {
+    padding: 0 0.75rem;
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+}
+.download-contents:hover {
+    background: #3f3f46;
+}
+.copy-to-clipboard button {
+    cursor: pointer;
+}
+.curl-command .copy-to-clipboard {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+/* Schemas */
+section.models {
+    margin: 2rem 0;
+    padding: 0;
+    gap: 0;
+}
+section.models h4,
+section.models h5 {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+section.models.is-open h4 {
+    border-color: var(--sk-border);
+}
+section.models .model-container,
+section.models .model-container:hover,
+section.models .json-schema-2020-12:not(.json-schema-2020-12--embedded) {
+    border: 1px solid var(--sk-border);
+    border-radius: var(--sk-radius);
+    background: none;
+}
+.model-box {
+    border: 1px solid var(--sk-border);
+    border-radius: var(--sk-radius);
+    background: none;
+}
+.model-box .model-box,
+section.models .model-box {
+    border: 0;
+}
+.json-schema-2020-12--embedded,
+.model-box .json-schema-2020-12 {
+    background: none;
+}
+.model-title,
+.model-box
+    .json-schema-2020-12:not(.json-schema-2020-12--embedded)
+    > .json-schema-2020-12-head
+    .json-schema-2020-12__title:first-of-type,
+.models
+    .json-schema-2020-12:not(.json-schema-2020-12--embedded)
+    > .json-schema-2020-12-head
+    .json-schema-2020-12__title:first-of-type {
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+.model-hint {
+    border-radius: calc(var(--sk-radius) / 2);
+    background: var(--sk-code);
+    color: #f4f4f5;
+}
+.json-schema-2020-12-accordion,
+.json-schema-2020-12-expand-deep-button {
+    background: none;
+    color: var(--sk-muted);
+    cursor: pointer;
+}
+.json-schema-2020-12__constraint,
+.json-schema-2020-12__constraint--string {
+    padding: 0.0625rem 0.375rem;
+    border: 1px solid var(--sk-border);
+    background: var(--sk-surface);
+    color: var(--sk-text);
+    font-weight: 400;
+}
+.json-schema-2020-12__title,
+.json-schema-2020-12-property .json-schema-2020-12__title,
+.json-schema-2020-12__attribute,
+[class*="json-schema-2020-12"][class*="__name"],
+[class*="json-schema-2020-12"][class*="__value"] {
+    color: var(--sk-text);
+}
+.json-schema-2020-12-keyword--description,
+.json-schema-2020-12-keyword--description [class*="__value"],
+.json-schema-2020-12__attribute--muted,
+[class*="__name--secondary"],
+[class*="__name--extension"],
+[class*="__value--secondary"],
+[class*="__value--extension"] {
+    color: var(--sk-muted);
+}
+.json-schema-2020-12__attribute--primary {
+    color: var(--sk-link);
+}
+.json-schema-2020-12__attribute--warning,
+[class*="__value--warning"],
+.json-schema-2020-12-property--required
+    > .json-schema-2020-12:first-of-type
+    > .json-schema-2020-12-head
+    .json-schema-2020-12__title::after {
+    border-color: var(--sk-danger);
+    color: var(--sk-danger);
+}
+
+/* Messages */
+.errors-wrapper,
+.auth-container .errors {
+    width: auto;
+    margin: 1.25rem;
+}
+.errors-wrapper hgroup h4,
+.errors-wrapper .errors :is(h4, small, span, .message, .error-line) {
+    color: inherit;
+    font-family: inherit;
+}
+.errors-wrapper hgroup h4 {
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+.errors-wrapper ul {
+    margin: 0.25rem 0 0;
+}
+.version-pragma__message code {
+    border-radius: calc(var(--sk-radius) / 2);
+    background: var(--sk-raised);
+}
+.loading-container .loading::after {
+    color: inherit;
+    font-family: inherit;
+}
+.loading-container .loading::before {
+    border-color: var(--sk-border);
+    border-top-color: var(--sk-primary);
+}
+
+/* On the colour of the message only its own text colour can be read. */
+.errors-wrapper .btn:not(:hover) {
+    border-color: currentColor;
+    background: transparent;
+    color: inherit;
+}
+
+/* The dialog for signing in */
+.dialog-ux .backdrop-ux {
+    background: rgb(0 0 0 / 60%);
+}
+.dialog-ux .modal-ux {
+    width: calc(100% - 2rem);
+    max-width: 40rem;
+    padding: 0;
+    gap: 0;
+    background: var(--sk-surface);
+    color: var(--sk-text);
+}
+.dialog-ux .modal-ux-header {
+    border-color: var(--sk-border);
+}
+.dialog-ux .modal-ux-header h3 {
+    font-size: 1.125rem;
+}
+.dialog-ux .modal-ux-header .close-modal {
+    margin-inline-end: 0.75rem;
+}
+.dialog-ux .modal-ux-content {
+    max-height: min(34rem, 70vh);
+}
+.dialog-ux .modal-ux-content h4 {
+    font-size: 1rem;
+}
+.dialog-ux .modal-ux-content p {
+    font-size: inherit;
+}
+.auth-container {
+    border-color: var(--sk-border);
+}
+.auth-container .wrapper > label {
+    display: block;
+    margin-block-end: 0.375rem;
+}
+.auth-container .wrapper:has(> label) {
+    margin-block-start: 0.75rem;
+}
+.auth-btn-wrapper {
+    justify-content: flex-start;
+    gap: 0.5rem;
+    padding: 1rem 0 0.25rem;
+}
+.auth-btn-wrapper .btn-done {
+    margin: 0;
+}
+
+/* Small screens */
+@media (width <= 40rem) {
+    .topbar .topbar-wrapper {
+        flex-flow: row wrap;
+        justify-content: space-between;
+    }
+    .topbar a {
+        flex: none;
+    }
+    .topbar .download-url-wrapper {
+        flex: 1 0 100%;
+        order: 1;
+        margin: 0;
+    }
+    .wrapper {
+        padding-inline: 0.75rem;
+    }
+    .opblock .opblock-summary-method {
+        min-width: 4.5rem;
+    }
+    .opblock .opblock-section-header,
+    .table-container,
+    .responses-inner,
+    .opblock-description-wrapper {
+        padding-inline: 0.75rem;
+    }
+    .info .title {
+        font-size: 1.5rem;
+        overflow-wrap: anywhere;
+    }
+}

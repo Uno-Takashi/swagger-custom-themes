@@ -1,0 +1,78 @@
+/*
+ * The blank sheet under the library's rules. `all: revert` takes a part back to what the browser draws, as it would be on a
+ * page without swagger-ui.css; the library then starts from where it always starts.
+ *
+ * The build puts `.swagger-ui` in front of every selector here and gives it the weight of one id: more than the rules of
+ * swagger-ui.css, and less than any rule of a library, which has the same id and its own weight on top.
+ */
+
+.btn,
+.download-url-button,
+input,
+textarea,
+select,
+.errors-wrapper,
+.auth-container .errors,
+.opblock-summary-method,
+.auth-container .wrapper > label,
+.servers > label,
+table.parameters td,
+table.responses-table td,
+table.headers td,
+table.headers th,
+.renderedMarkdown table,
+.renderedMarkdown td,
+.renderedMarkdown th {
+    all: revert;
+    box-sizing: border-box;
+}
+.btn,
+.download-url-button,
+input,
+textarea,
+select {
+    margin: 0;
+    font: inherit;
+    color: inherit;
+}
+.btn,
+.download-url-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+.btn:disabled {
+    cursor: not-allowed;
+}
+input:not([type="checkbox"], [type="radio"]),
+textarea,
+select {
+    display: block;
+    width: 100%;
+}
+.opblock,
+section.models,
+.modal-ux {
+    border: 1px solid var(--sk-border);
+    border-radius: var(--sk-radius);
+    background: var(--sk-surface);
+    box-shadow: none;
+}
+.errors-wrapper {
+    display: block;
+    animation: none;
+}
+.opblock-summary-method {
+    display: inline-flex;
+}
+table.parameters td,
+table.responses-table td,
+table.headers td,
+table.headers th,
+.renderedMarkdown td,
+.renderedMarkdown th {
+    padding: 0.5rem;
+    text-align: start;
+}

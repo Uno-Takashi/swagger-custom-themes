@@ -1,0 +1,45 @@
+:root {
+    --sk-page: var(--bgColor-default, var(--color-canvas-default));
+    --sk-surface: var(--bgColor-default, var(--color-canvas-default));
+    --sk-raised: var(--bgColor-muted, var(--color-canvas-subtle));
+    --sk-text: var(--fgColor-default, var(--color-fg-default));
+    --sk-muted: var(--fgColor-muted, var(--color-fg-muted));
+    --sk-border: var(--borderColor-default, var(--color-border-default));
+    --sk-primary: var(--underlineNav-borderColor-active, #fd8c73);
+    --sk-link: var(--fgColor-accent, var(--color-accent-fg));
+    --sk-info: var(--fgColor-accent, var(--color-accent-fg));
+    --sk-success: var(--fgColor-success, var(--color-success-fg));
+    --sk-warning: var(--fgColor-attention, var(--color-attention-fg));
+    --sk-accent: var(--fgColor-done, var(--color-done-fg));
+    --sk-danger: var(--fgColor-danger, var(--color-danger-fg));
+    --sk-bar: #25292e;
+    --sk-on-bar: #f6f8fa;
+    --sk-code: #151b23;
+    --sk-radius: 6px;
+    --sk-size: 14px;
+    --sk-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+    --sk-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+.auth-container .wrapper > label,
+.servers > label {
+    font-weight: 600;
+}
+/*
+ * Primer CSS 22 has no classes for a label and a flash message any more; GitHub draws them with React. These are its values
+ * for them, in its own variables.
+ */
+.opblock-summary-method {
+    border: 1px solid currentColor;
+    border-radius: 2em;
+    background: transparent;
+    color: var(--sk-method);
+    font-size: 12px;
+}
+.errors-wrapper,
+.auth-container .errors {
+    padding: 16px;
+    border: 1px solid var(--borderColor-danger-muted);
+    border-radius: 6px;
+    background-color: var(--bgColor-danger-muted);
+    color: var(--fgColor-default);
+}

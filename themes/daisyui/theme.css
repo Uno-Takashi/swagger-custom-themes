@@ -1,0 +1,38 @@
+:root {
+    --sk-page: var(--color-base-200);
+    --sk-surface: var(--color-base-100);
+    --sk-raised: var(--color-base-200);
+    --sk-text: var(--color-base-content);
+    --sk-muted: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+    --sk-border: color-mix(in oklab, var(--color-base-content) 15%, transparent);
+    --sk-primary: var(--color-primary);
+    --sk-link: var(--color-primary);
+    --sk-info: var(--color-info);
+    --sk-success: var(--color-success);
+    --sk-warning: var(--color-warning);
+    --sk-accent: var(--color-accent);
+    /* The colours are made for the inside of a badge; as text they are too faint. */
+    --sk-danger: color-mix(in oklab, var(--color-error) 50%, var(--color-base-content));
+    --sk-bar: #1d232a;
+    --sk-on-bar: #ecf9ff;
+    --sk-code: #15191e;
+    --sk-radius: var(--radius-field);
+    --sk-font: var(--default-font-family, ui-sans-serif, system-ui, sans-serif);
+    --sk-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@dark {
+    :root {
+        /* daisyUI writes on its main colour in a very light blue, a hair too faint (4.1:1). */
+        --color-primary-content: #fff;
+        /* The main colour is made for the inside of a button; as text on a dark card it is too faint. */
+        --sk-link: color-mix(in oklab, var(--color-primary) 55%, var(--color-base-content));
+    }
+}
+.errors-wrapper,
+.auth-container .errors {
+    display: block;
+}
+.btn.cancel:not(:hover),
+.btn.json-schema-form-item-remove:not(:hover) {
+    color: var(--sk-danger);
+}
