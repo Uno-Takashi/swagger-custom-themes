@@ -1,0 +1,546 @@
+{
+    "openapi": "3.1.1",
+    "info": {
+        "title": "Bookshop, OpenAPI 3.1",
+        "version": "1.4.0",
+        "summary": "An API with everything that Swagger UI can show",
+        "description": "The API of a bookshop. Use `search` for words in a title, see [the guide](https://example.com).\n\n| Status | Meaning |\n|---|---|\n| `new` | Not paid |\n| `sent` | On its way |\n\n```json\n{ \"status\": \"new\" }\n```\n\n- Lists have **pages**\n- Prices are in euros",
+        "termsOfService": "https://example.com/terms",
+        "contact": {
+            "name": "Support",
+            "url": "https://example.com",
+            "email": "support@example.com"
+        },
+        "license": {
+            "name": "MIT",
+            "identifier": "MIT"
+        }
+    },
+    "externalDocs": {
+        "description": "More about the shop",
+        "url": "https://example.com/docs"
+    },
+    "servers": [
+        {
+            "url": "http://example.test/api",
+            "description": "Production"
+        },
+        {
+            "url": "http://{shop}.example.test:{port}/api",
+            "description": "A shop",
+            "variables": {
+                "shop": {
+                    "default": "north",
+                    "description": "The name of the shop"
+                },
+                "port": {
+                    "enum": ["80", "8080"],
+                    "default": "80"
+                }
+            }
+        }
+    ],
+    "tags": [
+        {
+            "name": "books",
+            "description": "Everything on the shelves",
+            "externalDocs": {
+                "description": "Find out more",
+                "url": "https://example.com/books"
+            }
+        },
+        {
+            "name": "orders",
+            "description": "From the cart to the door"
+        }
+    ],
+    "security": [
+        {
+            "key": []
+        }
+    ],
+    "paths": {
+        "/books": {
+            "get": {
+                "tags": ["books"],
+                "operationId": "listBooks",
+                "summary": "Find books",
+                "description": "Without a filter it returns all books, with the *newest* first.",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Words in the title",
+                        "schema": {
+                            "type": "string",
+                            "maxLength": 50
+                        },
+                        "example": "frankenstein"
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "Where it is",
+                        "schema": {
+                            "type": "string",
+                            "enum": ["shelf", "ordered", "sold"],
+                            "default": "shelf"
+                        }
+                    },
+                    {
+                        "name": "topics",
+                        "in": "query",
+                        "description": "One or more topics",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string",
+                                "enum": ["art", "history", "science"]
+                            }
+                        }
+                    },
+                    {
+                        "name": "authors",
+                        "in": "query",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            },
+                            "default": ["Shelley"]
+                        }
+                    },
+                    {
+                        "name": "in_stock",
+                        "in": "query",
+                        "schema": {
+                            "type": "boolean"
+                        }
+                    },
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "old_filter",
+                        "in": "query",
+                        "deprecated": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "X-Request-ID",
+                        "in": "header",
+                        "required": true,
+                        "description": "For support",
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A page of books",
+                        "headers": {
+                            "X-Total": {
+                                "description": "The number of books",
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Book"
+                                    }
+                                },
+                                "examples": {
+                                    "one": {
+                                        "summary": "One book",
+                                        "value": [
+                                            {
+                                                "id": 9,
+                                                "title": "Frankenstein",
+                                                "price": 18.5
+                                            }
+                                        ]
+                                    },
+                                    "none": {
+                                        "summary": "No book",
+                                        "value": []
+                                    }
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Book"
+                                }
+                            }
+                        },
+                        "links": {
+                            "next": {
+                                "operationId": "getBook",
+                                "parameters": {
+                                    "id": "$response.body#/0/id"
+                                },
+                                "description": "The first book"
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "The filter is wrong",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Error"
+                                }
+                            }
+                        }
+                    },
+                    "default": {
+                        "description": "Something else"
+                    }
+                }
+            },
+            "post": {
+                "tags": ["books"],
+                "operationId": "addBook",
+                "summary": "Add a book",
+                "security": [
+                    {
+                        "login": ["write:books"]
+                    },
+                    {
+                        "basic": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "description": "The new book",
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Book"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "It is on the shelf",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Book"
+                                }
+                            }
+                        }
+                    }
+                },
+                "callbacks": {
+                    "sold": {
+                        "{$request.body#/callback}": {
+                            "post": {
+                                "summary": "The book is sold",
+                                "responses": {
+                                    "200": {
+                                        "description": "Received"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/books/{id}": {
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "required": true,
+                    "schema": {
+                        "type": "integer"
+                    }
+                }
+            ],
+            "get": {
+                "tags": ["books"],
+                "operationId": "getBook",
+                "summary": "One book",
+                "responses": {
+                    "200": {
+                        "description": "The book"
+                    }
+                }
+            },
+            "put": {
+                "tags": ["books"],
+                "operationId": "changeBook",
+                "summary": "Change a book",
+                "responses": {
+                    "200": {
+                        "description": "Changed"
+                    }
+                }
+            },
+            "patch": {
+                "tags": ["books"],
+                "operationId": "changePart",
+                "summary": "Change a part of a book",
+                "responses": {
+                    "200": {
+                        "description": "Changed"
+                    }
+                }
+            },
+            "delete": {
+                "tags": ["books"],
+                "operationId": "removeBook",
+                "summary": "Remove a book",
+                "responses": {
+                    "204": {
+                        "description": "Gone"
+                    }
+                }
+            },
+            "head": {
+                "tags": ["books"],
+                "operationId": "checkBook",
+                "summary": "Is it there?",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Yes"
+                    }
+                }
+            },
+            "options": {
+                "tags": ["books"],
+                "operationId": "bookOptions",
+                "summary": "What is allowed",
+                "security": [],
+                "responses": {
+                    "200": {
+                        "description": "Methods"
+                    }
+                }
+            }
+        },
+        "/orders": {
+            "get": {
+                "tags": ["orders"],
+                "operationId": "listOrders",
+                "summary": "Old list of orders",
+                "deprecated": true,
+                "responses": {
+                    "200": {
+                        "description": "Orders"
+                    }
+                }
+            },
+            "post": {
+                "tags": ["orders"],
+                "operationId": "sendOrder",
+                "summary": "Order books",
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "type": "object",
+                                "required": ["email", "copies"],
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "description": "For the receipt"
+                                    },
+                                    "copies": {
+                                        "type": "integer",
+                                        "default": 1
+                                    },
+                                    "gift": {
+                                        "type": "boolean"
+                                    },
+                                    "wrapping": {
+                                        "type": "string",
+                                        "enum": ["none", "paper", "box"]
+                                    },
+                                    "letter": {
+                                        "type": "string",
+                                        "format": "binary"
+                                    },
+                                    "address": {
+                                        "$ref": "#/components/schemas/Address"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Thank you"
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "key": {
+                "type": "apiKey",
+                "in": "header",
+                "name": "X-Api-Key",
+                "description": "Ask the support for a key"
+            },
+            "basic": {
+                "type": "http",
+                "scheme": "basic"
+            },
+            "bearer": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            },
+            "login": {
+                "type": "oauth2",
+                "flows": {
+                    "authorizationCode": {
+                        "authorizationUrl": "https://example.com/authorize",
+                        "tokenUrl": "https://example.com/token",
+                        "scopes": {
+                            "read:books": "See books",
+                            "write:books": "Change books"
+                        }
+                    }
+                }
+            }
+        },
+        "schemas": {
+            "Book": {
+                "type": "object",
+                "description": "Something to read",
+                "required": ["title", "price"],
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "format": "int64",
+                        "readOnly": true,
+                        "example": 9
+                    },
+                    "title": {
+                        "type": "string",
+                        "maxLength": 100,
+                        "example": "Frankenstein"
+                    },
+                    "status": {
+                        "type": "string",
+                        "enum": ["shelf", "ordered", "sold"],
+                        "description": "Where it is"
+                    },
+                    "price": {
+                        "type": ["number", "null"],
+                        "minimum": 0,
+                        "example": 18.5
+                    },
+                    "isbn": {
+                        "type": "string",
+                        "pattern": "^[0-9]{13}$",
+                        "deprecated": true
+                    },
+                    "author": {
+                        "$ref": "#/components/schemas/Author"
+                    },
+                    "topics": {
+                        "type": "array",
+                        "uniqueItems": true,
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                },
+                "$defs": {
+                    "Shelf": {
+                        "type": "string"
+                    }
+                },
+                "additionalProperties": false,
+                "oneOf": [
+                    {
+                        "$ref": "#/components/schemas/Author"
+                    },
+                    {
+                        "type": "string",
+                        "const": "none"
+                    }
+                ]
+            },
+            "Author": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "born": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                }
+            },
+            "Address": {
+                "type": "object",
+                "properties": {
+                    "street": {
+                        "type": "string"
+                    },
+                    "city": {
+                        "type": "string"
+                    }
+                }
+            },
+            "Error": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "code": {
+                        "type": "integer"
+                    }
+                }
+            }
+        }
+    },
+    "webhooks": {
+        "soldOut": {
+            "post": {
+                "summary": "A book is sold out",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/Book"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Received"
+                    }
+                }
+            }
+        }
+    }
+}

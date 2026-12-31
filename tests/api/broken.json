@@ -1,0 +1,82 @@
+{
+    "openapi": "3.0.4",
+    "info": {
+        "title": "Bookshop, with mistakes",
+        "version": "1.4.0",
+        "summary": "An API with everything that Swagger UI can show",
+        "description": "The API of a bookshop. Use `search` for words in a title, see [the guide](https://example.com).\n\n| Status | Meaning |\n|---|---|\n| `new` | Not paid |\n| `sent` | On its way |\n\n```json\n{ \"status\": \"new\" }\n```\n\n- Lists have **pages**\n- Prices are in euros",
+        "termsOfService": "https://example.com/terms",
+        "contact": {
+            "name": "Support",
+            "url": "https://example.com",
+            "email": "support@example.com"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://example.com/licence"
+        }
+    },
+    "externalDocs": {
+        "description": "More about the shop",
+        "url": "https://example.com/docs"
+    },
+    "servers": [
+        {
+            "url": "http://example.test/api",
+            "description": "Production"
+        },
+        {
+            "url": "http://{shop}.example.test:{port}/api",
+            "description": "A shop",
+            "variables": {
+                "shop": {
+                    "default": "north",
+                    "description": "The name of the shop"
+                },
+                "port": {
+                    "enum": ["80", "8080"],
+                    "default": "80"
+                }
+            }
+        }
+    ],
+    "tags": [
+        {
+            "name": "books",
+            "description": "Everything on the shelves",
+            "externalDocs": {
+                "description": "Find out more",
+                "url": "https://example.com/books"
+            }
+        },
+        {
+            "name": "orders",
+            "description": "From the cart to the door"
+        }
+    ],
+    "paths": {
+        "/books": {
+            "get": {
+                "tags": ["books"],
+                "summary": "Find books",
+                "responses": {
+                    "200": {
+                        "description": "Books",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Missing"
+                                }
+                            }
+                        }
+                    }
+                },
+                "parameters": [
+                    {
+                        "$ref": "#/components/parameters/Nowhere"
+                    }
+                ]
+            }
+        }
+    }
+}
