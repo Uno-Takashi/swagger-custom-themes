@@ -1,0 +1,118 @@
+[build-system]
+requires = ["hatchling>=1.27", "hatch-fancy-pypi-readme>=25.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "swagger-custom-themes"
+dynamic = ["version", "readme"]
+description = "Themes for Swagger UI from CSS libraries, for FastAPI, Django and other servers: Basecoat, Beer CSS, Bootstrap, Bulma, daisyUI, Oat UI, Primer CSS, Tabler"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "Uno-Takashi" }]
+requires-python = ">=3.10"
+keywords = [
+    "swagger-ui",
+    "openapi",
+    "fastapi",
+    "django",
+    "drf-spectacular",
+    "theme",
+    "dark-mode",
+    "bootstrap",
+    "bulma",
+    "daisyui"
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Documentation",
+    "Typing :: Typed"
+]
+
+[project.urls]
+Documentation = "https://github.com/Uno-Takashi/swagger-custom-themes/tree/main/docs"
+Preview = "https://uno-takashi.github.io/swagger-custom-themes/"
+Changelog = "https://github.com/Uno-Takashi/swagger-custom-themes/blob/main/CHANGELOG.md"
+Source = "https://github.com/Uno-Takashi/swagger-custom-themes"
+Issues = "https://github.com/Uno-Takashi/swagger-custom-themes/issues"
+
+[dependency-groups]
+dev = [
+    "django>=5.2",
+    "drf-spectacular>=0.28",
+    "fastapi>=0.115",
+    # The test client of Starlette: the first for its older versions, the second for the newer ones.
+    "httpx>=0.27",
+    "httpx2>=2",
+    "pytest>=9",
+    "ruff>=0.15"
+]
+
+[tool.uv]
+# The tests run against the built wheel: the stylesheets are made by `pnpm build`.
+package = false
+
+# One version for npm and PyPI.
+[tool.hatch.version]
+path = "package.json"
+pattern = '"version": "(?P<version>[^"]+)"'
+
+[tool.hatch.build.targets.sdist]
+include = ["/python", "/package.json", "/README.md", "/LICENSE", "/THIRD_PARTY_NOTICES.md"]
+artifacts = ["/dist/*.css"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/swagger_custom_themes"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"dist/basecoat.css" = "swagger_custom_themes/static/swagger_custom_themes/basecoat.css"
+"dist/beercss.css" = "swagger_custom_themes/static/swagger_custom_themes/beercss.css"
+"dist/bootstrap.css" = "swagger_custom_themes/static/swagger_custom_themes/bootstrap.css"
+"dist/bulma.css" = "swagger_custom_themes/static/swagger_custom_themes/bulma.css"
+"dist/daisyui.css" = "swagger_custom_themes/static/swagger_custom_themes/daisyui.css"
+"dist/oat.css" = "swagger_custom_themes/static/swagger_custom_themes/oat.css"
+"dist/primer.css" = "swagger_custom_themes/static/swagger_custom_themes/primer.css"
+"dist/tabler.css" = "swagger_custom_themes/static/swagger_custom_themes/tabler.css"
+
+# PyPI does not know where the pictures and the documents are.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.fragments]]
+path = "README.md"
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(!\[[^\]]*\])\((docs/images/[^)]+)\)'
+replacement = '\1(https://raw.githubusercontent.com/Uno-Takashi/swagger-custom-themes/v$HFPR_VERSION/\2)'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(?<!!)(\[[^\]]+\])\((?!https?:|#)([^)]+)\)'
+replacement = '\1(https://github.com/Uno-Takashi/swagger-custom-themes/blob/v$HFPR_VERSION/\2)'
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+addopts = ["--strict-markers", "--strict-config"]
+# Those of other packages are theirs to solve.
+filterwarnings = ["error:::swagger_custom_themes"]
+
+[tool.ruff]
+extend-exclude = [".specify"]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["A", "B", "C4", "DJ", "E", "F", "I", "ISC", "N", "PT", "PTH", "RUF", "S", "SIM", "UP", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["RUF043", "S101"]

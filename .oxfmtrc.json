@@ -1,0 +1,8 @@
+{
+    "$schema": "./node_modules/oxfmt/configuration_schema.json",
+    "printWidth": 110,
+    "tabWidth": 4,
+    "trailingComma": "none",
+    "arrowParens": "avoid",
+    "ignorePatterns": ["dist", "pnpm-lock.yaml", ".specify", ".claude", "specs/**/checklists", "CHANGELOG.md"]
+}
