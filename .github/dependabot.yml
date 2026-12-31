@@ -1,0 +1,40 @@
+version: 2
+
+# cooldown: a version becomes an update candidate only a day after it is published.
+updates:
+    - package-ecosystem: github-actions
+      directory: /
+      schedule: { interval: monthly }
+      cooldown: { default-days: 1 }
+      commit-message: { prefix: ci }
+    - package-ecosystem: npm
+      directory: /
+      schedule: { interval: monthly }
+      cooldown: { default-days: 1 }
+      commit-message: { prefix: build }
+      groups:
+          oxc: { patterns: ["oxlint", "oxfmt"] }
+          tailwind: { patterns: ["tailwindcss", "@tailwindcss/*"] }
+          primer: { patterns: ["@primer/*"] }
+      # A new major version of a library has other classes and is a change of its own (docs/versioning.md).
+      ignore:
+          - { dependency-name: "basecoat-css", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "beercss", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "bootstrap", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "bulma", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "daisyui", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "@knadh/oat", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "@primer/css", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "@tabler/core", update-types: ["version-update:semver-major"] }
+    - package-ecosystem: uv
+      directory: /
+      schedule: { interval: monthly }
+      cooldown: { default-days: 1 }
+      # uv.lock has one Django for old and one for new Python versions, which Dependabot cannot update.
+      ignore: [{ dependency-name: django }]
+      commit-message: { prefix: build }
+    - package-ecosystem: devcontainers
+      directory: /
+      schedule: { interval: monthly }
+      cooldown: { default-days: 1 }
+      commit-message: { prefix: build }
