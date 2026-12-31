@@ -1,0 +1,8 @@
+# Changelog
+
+All notable changes to this project are listed here. The versions follow [Semantic Versioning](https://semver.org).
+
+## Unreleased
+
+- The first version: themes for Swagger UI from Basecoat, Beer CSS, Bootstrap, Bulma, daisyUI, Oat UI, Primer CSS and Tabler,
+  light and dark, on npm and PyPI, with helpers for FastAPI and Django.
