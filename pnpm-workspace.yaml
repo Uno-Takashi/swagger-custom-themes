@@ -2,3 +2,5 @@ allowBuilds:
     esbuild: true
     "@parcel/watcher": false
     "@scarf/scarf": false
+minimumReleaseAgeExclude:
+    - basecoat-css@1.5.3

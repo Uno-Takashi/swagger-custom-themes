@@ -31,7 +31,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## basecoat-css 1.5.2
+## basecoat-css 1.5.3
 
 Parts of it are in basecoat.css.
 
