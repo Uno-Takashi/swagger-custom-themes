@@ -1,15 +1,10 @@
 /**
- * Moves the rules of a component library to Swagger UI's elements.
+ * Moves the rules of a component library to Swagger UI's elements: `.btn-primary:hover { ... }` becomes
+ * `.swagger-ui .btn.execute:hover { ... }`. Only selectors are rewritten.
  *
- * A stylesheet cannot change the markup of Swagger UI, so the classes of a library cannot be put on it. The other way
- * round works: `.btn-primary:hover { ... }` becomes `.swagger-ui .btn.execute:hover { ... }`. The declarations stay the
- * library's own, to the letter; only selectors are rewritten.
- *
- *  - A selector that asks for something the map does not name is dropped, and with it a rule that has no selector left.
- *  - Every selector keeps the specificity it had among the library's rules, and all of them get one id's worth on top:
- *    the order inside the library stays, and all of it wins over the rules of swagger-ui.css, wherever it is loaded.
- *  - Cascade layers are dissolved into source order, because the rules of swagger-ui.css are in no layer and would win
- *    over any that is.
+ *  - A selector that asks for something the map does not name is dropped, and with it a rule without selectors.
+ *  - Every selector keeps its specificity among the library's rules and gets one id's worth on top.
+ *  - Cascade layers are dissolved into source order.
  *  - The dark scheme of the library follows Swagger UI's (`dark-mode` on `<html>`).
  */
 import { Features, transform } from "lightningcss";
@@ -80,7 +75,7 @@ function replacement(targets, weight) {
  *
  * `isAnchored` of the result: it names an element. States, native attributes and pseudo-elements alone (`:disabled`,
  * `[type="submit"]`, `::before`) do not; they count inside of `:is()` beside something that does, and otherwise stand for
- * `*`, which has to be in the map like everything else, or a rule meant for one part would reach the whole page.
+ * `*`.
  */
 function rewrite(selector, scheme, isNested = false) {
     const { map, dark, light } = scheme;
@@ -118,7 +113,6 @@ function rewrite(selector, scheme, isNested = false) {
             } else if (light.has(key)) {
                 isScheme = true;
             } else if (node.type === "universal") {
-                // Stands for itself beside something that has a name; see below.
             } else if (named(node)) {
                 text += replacement(
                     map.get(key),
@@ -157,7 +151,6 @@ function rewrite(selector, scheme, isNested = false) {
             } else if (node.type === "tag" && isNamed && NATIVE_ELEMENTS.has(key)) {
                 tag = key;
             } else if (node.type === "comment") {
-                // Nothing to keep.
             } else {
                 return undefined;
             }
@@ -262,7 +255,6 @@ export function graft(css, { map: entries, dark = [], light = [], skip }) {
     dissolveLayers(root);
 
     root.walkAtRules(rule => {
-        // The class on <html> decides the scheme, not the system.
         if (rule.name === "media" && /prefers-color-scheme/.test(rule.params)) rule.remove();
         if (["font-face", "charset", "import"].includes(rule.name)) rule.remove();
     });
@@ -287,7 +279,6 @@ export function graft(css, { map: entries, dark = [], light = [], skip }) {
         if (selectors.length === 0) rule.remove();
         else {
             rule.selectors = [...new Set(selectors.flatMap(finish))];
-            // Swagger UI can be a part of a page: of what is meant for all of it only the variables are taken.
             if (selectors.every(({ text }) => text === "" || text === ":root")) {
                 rule.each(node => {
                     if (node.type === "decl" && !/^(--|color-scheme$)/.test(node.prop)) node.remove();

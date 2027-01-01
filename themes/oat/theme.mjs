@@ -6,7 +6,6 @@ export default {
     package: "@knadh/oat",
     home: "https://oat.ink/",
     library: () => readPackage("@knadh/oat/oat.min.css"),
-    // Oat has `light-dark()` in its variables; src/finish.css sets the scheme they ask for.
     softBadges: true,
     map: {
         "*": ui.all,

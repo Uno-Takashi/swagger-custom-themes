@@ -1,6 +1,6 @@
 /**
  * The preview on GitHub Pages: Swagger UI with a choice of the themes. node scripts/preview.ts [folder]
- * `?theme=bulma&scheme=dark` opens one of them. "Execute" gets an example, because there is no server.
+ * `?theme=bulma&scheme=dark` opens one of them. "Execute" gets an example.
  */
 import { copyFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -111,7 +111,6 @@ SwaggerUIBundle({
         if (request.loadSpec) return request;
         return { ...request, url: new URL("answer.json", location.href).href, method: "GET", body: undefined };
     },
-    // It has set the scheme of the system by now.
     onComplete: () => show()
 });
 // Its own button for the scheme.

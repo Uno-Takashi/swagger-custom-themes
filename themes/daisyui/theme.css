@@ -11,7 +11,6 @@
     --sk-success: var(--color-success);
     --sk-warning: var(--color-warning);
     --sk-accent: var(--color-accent);
-    /* The colours are made for the inside of a badge; as text they are too faint. */
     --sk-danger: color-mix(in oklab, var(--color-error) 50%, var(--color-base-content));
     --sk-bar: #1d232a;
     --sk-on-bar: #ecf9ff;
@@ -22,9 +21,7 @@
 }
 @dark {
     :root {
-        /* daisyUI writes on its main colour in a very light blue, a hair too faint (4.1:1). */
         --color-primary-content: #fff;
-        /* The main colour is made for the inside of a button; as text on a dark card it is too faint. */
         --sk-link: color-mix(in oklab, var(--color-primary) 55%, var(--color-base-content));
     }
 }

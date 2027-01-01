@@ -26,7 +26,6 @@ describe.each(themes())("%s", name => {
             if (!rule.selector.includes(".swagger-ui") && !onlyVariables) outside.push(rule.selector);
         });
         expect(outside).toEqual([]);
-        // It may stand inside of a page.
         expect(css).not.toMatch(/<\/style/i);
     });
 

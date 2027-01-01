@@ -23,7 +23,7 @@ def setup(app: FastAPI, kit: str, *, scheme: Scheme = "auto", docs_url: str = "/
         raise ValueError("The app has no openapi_url, so there is nothing to show.")
 
     stylesheet = css(kit)
-    head("", scheme)  # Complains now, and not when somebody opens the page.
+    head("", scheme)
     theme_url = f"{docs_url}/theme.css"
     redirect_url = app.swagger_ui_oauth2_redirect_url
 
@@ -39,7 +39,6 @@ def setup(app: FastAPI, kit: str, *, scheme: Scheme = "auto", docs_url: str = "/
                 **options,
             }
         )
-        # The version makes browsers fetch the stylesheet again after an update.
         theme = head(f"{root}{theme_url}?{__version__}", scheme)
         html = bytes(page.body).decode().replace("</head>", f"{theme}</head>", 1)
         return HTMLResponse(html)

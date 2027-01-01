@@ -1,7 +1,4 @@
-/*
- * The word in front of a path (GET, POST ...) for libraries whose badges have no colours, or not enough of them, to tell the
- * methods apart: the badge of the library in a pale colour of the method. `softBadges` in a theme asks for it.
- */
+/* The word in front of a path (GET, POST ...): the badge of the library in a pale colour of the method, for `softBadges`. */
 .opblock-summary-method {
     border-color: transparent;
     background-color: color-mix(in oklab, var(--sk-method) 14%, var(--sk-surface));

@@ -58,5 +58,5 @@ export const tr = inTables("tr");
 export const th = inTables("th");
 export const td = inTables("td");
 
-/** What a rule for "every element" of a library may reach. Not the cards, whose frames it would take away. */
+/** What a rule for "every element" of a library may reach. */
 export const all = [...button, ".swagger-ui input", textarea, select, ...label, ...alert, badge, ...table];

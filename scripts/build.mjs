@@ -13,7 +13,6 @@ import { root, versionOf } from "./library.mjs";
 const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const read = path => readFileSync(join(root, path), "utf8");
 
-/** Some servers write the stylesheet into the page itself, where a `<` in a picture could end it. */
 const escapePictures = css =>
     css.replace(/url\("data:(?:[^"\\]|\\.)*"\)/g, url => url.replaceAll("<", "%3C").replaceAll(">", "%3E"));
 
@@ -48,7 +47,6 @@ export async function build(name) {
     }
     text = escapePictures(text);
 
-    // One file is all there is to load, also where the network is closed.
     const outside = text.match(/url\((?!["']?(data:|#|%23))[^)]*\)|@import[^;]*/);
     if (outside) throw new Error(`${name}: the stylesheet asks for another file: ${outside[0]}`);
     return `/*! swagger-custom-themes ${version} | ${theme.title} ${versionOf(theme.package)}; licences: THIRD_PARTY_NOTICES.md | https://github.com/Uno-Takashi/swagger-custom-themes */\n${text}\n`;

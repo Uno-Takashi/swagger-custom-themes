@@ -15,7 +15,6 @@ export default {
         ".is-outlined": ui.danger,
         ".input": ui.input,
         ".textarea": ui.textarea,
-        // Bulma draws a select in a box of its own; whatever holds the field takes its place.
         ".select": ".swagger-ui :has(> select)",
         ".control": ".swagger-ui :has(> select)",
         select: ui.select,
@@ -35,7 +34,6 @@ export default {
         td: ui.td,
         tr: ui.tr
     },
-    // The arrow and the size of the select's box have no element here.
     skip: /:not\(:last-child\)|\.select(:[^ ]*)?$|\.field|\.buttons|\.control\.|\.is-light|\.tags/,
     page: { light: 'data-theme="light"', dark: 'data-theme="dark" style="color-scheme: dark"' },
     samples: {
@@ -48,6 +46,5 @@ export default {
         label: '<label class="label">Name</label>',
         badge: '<span class="tag is-link">GET</span>'
     },
-    /** Said in theme.css, with the reason. */
     differences: { danger: ["color"], select: ["background-image"] }
 };

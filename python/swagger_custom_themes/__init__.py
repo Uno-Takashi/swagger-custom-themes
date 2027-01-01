@@ -15,7 +15,7 @@ __version__ = version("swagger-custom-themes")
 Scheme = Literal["auto", "light", "dark"]
 KITS = ("basecoat", "beercss", "bootstrap", "bulma", "daisyui", "oat", "primer", "tabler")
 
-# Swagger UI is dark while <html> has this class. Its own script sets it only where the page has the bar on top.
+# Swagger UI is dark while <html> has this class.
 _SCRIPTS = {
     "auto": (
         'let q=matchMedia("(prefers-color-scheme: dark)"),'
@@ -47,5 +47,4 @@ def head(href: str, scheme: Scheme = "auto", *, nonce: str = "") -> str:
     if scheme not in _SCRIPTS:
         raise ValueError(f"There is no scheme {scheme!r}. The schemes are: {', '.join(_SCRIPTS)}.")
     attribute = f' nonce="{escape(nonce)}"' if nonce else ""
-    # In a block of its own, so that its names do not meet those of the page.
     return f'<link rel="stylesheet" href="{escape(href)}"><script{attribute}>{{{_SCRIPTS[scheme]}}}</script>'

@@ -19,7 +19,6 @@
     --sk-font: var(--font-sans);
     --sk-mono: var(--font-mono);
 }
-/* Oat's red on its own tint is a hair too faint to read in the light scheme. */
 .errors-wrapper,
 .auth-container .errors {
     display: block;

@@ -13,7 +13,6 @@ for (const theme of themes) {
                 page.on("pageerror", error => errors.push(error.message));
                 await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
                 await open(page, theme, scheme, state);
-                // Colours change in small steps.
                 await page.addStyleTag({ content: "*, ::before, ::after { transition: none !important }" });
 
                 const { violations } = await new AxeBuilder({ page })
@@ -24,7 +23,6 @@ for (const theme of themes) {
                 );
                 expect.soft(found).toEqual([]);
 
-                // axe has no answer where a gradient or a picture lies on the colour.
                 for (const button of await page
                     .locator(".btn:visible:enabled, .opblock-summary-method")
                     .all()) {
@@ -49,7 +47,6 @@ for (const theme of themes) {
                     return [...document.querySelectorAll("#swagger-ui *")]
                         .filter(node => node.getBoundingClientRect().right > limit + 1)
                         .filter(node => {
-                            // What scrolls inside of its own box is no problem.
                             for (
                                 let box = node.parentElement;
                                 box?.id !== "swagger-ui" && box;

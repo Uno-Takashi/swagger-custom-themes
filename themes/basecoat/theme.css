@@ -24,13 +24,11 @@
 .auth-container .errors {
     display: block;
 }
-/* Black links tell themselves from the words around them by a line only. */
 .info a,
 .opblock-tag .info__externaldocs a {
     text-decoration: underline;
     text-underline-offset: 0.25em;
 }
-/* Basecoat's red on its own tint is too faint to read. */
 .btn.cancel,
 .btn.json-schema-form-item-remove {
     color: color-mix(in oklab, var(--destructive) 70%, var(--foreground));

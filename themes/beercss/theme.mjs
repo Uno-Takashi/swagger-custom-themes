@@ -6,7 +6,7 @@ export default {
     package: "beercss",
     home: "https://www.beercss.com/",
     library: () => readPackage("beercss/dist/cdn/beer.css"),
-    /** The marks of its checkboxes; the full icon font has 460 kB. */
+    /** The marks of its checkboxes. */
     fonts: () => embedFont("Material Symbols Subset", "beercss/dist/cdn/material-symbols-subset.woff2"),
     light: ["body", ".light"],
     dark: [".dark"],

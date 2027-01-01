@@ -1,5 +1,5 @@
 /**
- * The real thing, not a likeness: a component written the way the library's own documentation has it, on an empty page with
+ * A component written the way the library's own documentation has it, on an empty page with
  * the library's own stylesheet, and the same component in Swagger UI must come out with the same computed styles.
  */
 import { join } from "node:path";
@@ -35,14 +35,12 @@ const places: Record<string, { state: string; target: string; without?: string[]
     select: { state: "try-it-out", target: 'tr[data-param-name="status"] select' },
     textarea: { state: "body", target: "textarea.body-param__text", without: ["height"] },
     label: { state: "authorize", target: ".auth-container .wrapper > label" },
-    // There is no text in it.
     checkbox: {
         state: "form",
         target: ".parameter__empty_value_toggle input",
         without: ["color", "font-size", "font-weight", "line-height"],
         also: ["width"]
     },
-    // As wide and heavy as the others in the column.
     badge: { state: "list", target: ".opblock-get .opblock-summary-method", without: ["font-weight"] }
 };
 
@@ -52,7 +50,6 @@ const styles = (node: Element, list: string[]) => {
     return Object.fromEntries(
         list.map(name => {
             const value = style.getPropertyValue(name);
-            // Heights end in fractions of a pixel, and pictures are written with other escapes (scripts/build.mjs).
             if (name === "height" || name === "width") return [name, Math.round(Number.parseFloat(value))];
             return [name, value.replace(/%(3C|3E|26)/g, decodeURIComponent)];
         })
@@ -85,11 +82,9 @@ for (const theme of themes) {
                     await page.addStyleTag({
                         content: "*, ::before, ::after { transition: none !important }"
                     });
-                    // A field has its library's look of being used while the dialog opens on it.
                     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
                     opened = place.state;
                 }
-                // What a component inherits is the same in both.
                 const target = page.locator(place.target).first();
                 const inherited = await target.evaluate(node => {
                     const { fontSize, lineHeight, color } = getComputedStyle(node.parentElement ?? node);
