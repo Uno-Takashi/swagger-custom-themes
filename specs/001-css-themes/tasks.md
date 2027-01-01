@@ -50,3 +50,8 @@
 - [x] T021 CI, release workflow, Dependabot and Dev Container
 - [x] T022 Swagger UI 5.0 to 5.36, Python 3.10 to 3.15 and Node.js 20 to 26 in CI
 - [ ] T023 The first version on PyPI and npm
+
+## Phase 9: Review of the tests
+
+- [x] T024 [US2] What a visitor can see and read, in `tests/e2e/reading.ts` and `tests/e2e/reading.js`
+- [x] T025 The jobs of CI with act, in `.devcontainer/`, `.actrc` and `scripts/act.sh`

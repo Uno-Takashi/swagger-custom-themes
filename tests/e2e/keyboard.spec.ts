@@ -27,13 +27,14 @@ for (const theme of themes) {
             await page.addScriptTag({ content: `window.look = ${look.toString()}` });
             await page.evaluate(() => window.scrollTo(0, 0));
             const missing: string[] = [];
+            let reached = 0;
             for (let step = 0; step < 45; step++) {
                 await page.keyboard.press("Tab");
                 const name = await page.evaluate(() => {
                     const { look: lookAt } = window as unknown as { look: (node: Element) => string };
                     const node = document.activeElement;
                     if (!(node instanceof HTMLElement) || node === document.body || node.tagName === "MAIN")
-                        return "";
+                        return null;
                     const places = [node, ...(node.parentElement ? [node.parentElement] : [])];
                     const after = places.map(lookAt).join();
                     node.blur();
@@ -41,8 +42,10 @@ for (const theme of themes) {
                     node.focus();
                     return before === after ? `${node.tagName}.${node.className}` : "";
                 });
+                if (name !== null) reached++;
                 if (name) missing.push(name);
             }
+            expect(reached).toBeGreaterThan(20);
             expect([...new Set(missing)]).toEqual([]);
         });
     }
