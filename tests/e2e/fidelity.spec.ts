@@ -26,6 +26,16 @@ const properties = [
     "height"
 ];
 
+/** What the text has of these. `data-frame` in a sample marks the element around it that has the rest. */
+const ofText = new Set([
+    "color",
+    "font-size",
+    "font-weight",
+    "line-height",
+    "letter-spacing",
+    "text-transform"
+]);
+
 /** Where each component is found in Swagger UI, and what is Swagger UI's there. */
 const places: Record<string, { state: string; target: string; without?: string[]; also?: string[] }> = {
     primary: { state: "try-it-out", target: ".btn.execute" },
@@ -37,7 +47,7 @@ const places: Record<string, { state: string; target: string; without?: string[]
     label: { state: "authorize", target: ".auth-container .wrapper > label" },
     checkbox: {
         state: "form",
-        target: ".parameter__empty_value_toggle input",
+        target: ".parameter__empty_value_toggle:not(.disabled) input",
         without: ["color", "font-size", "font-weight", "line-height"],
         also: ["width"]
     },
@@ -49,9 +59,11 @@ const styles = (node: Element, list: string[]) => {
     const style = getComputedStyle(node);
     return Object.fromEntries(
         list.map(name => {
-            const value = style.getPropertyValue(name);
-            if (name === "height" || name === "width") return [name, Math.round(Number.parseFloat(value))];
-            return [name, value.replace(/%(3C|3E|26)/g, decodeURIComponent)];
+            if (name === "height" || name === "width")
+                return [name, Math.round(node.getBoundingClientRect()[name])];
+            if (name === "border-top-color" && style.borderTopWidth === "0px") return [name, "none"];
+            const value = style.getPropertyValue(name).replace(/%(3C|3E|26)/g, decodeURIComponent);
+            return [name, value.replace(/[\d.]+(?=px)/g, size => String(Number(Number(size).toFixed(2))))];
         })
     );
 };
@@ -68,6 +80,7 @@ for (const theme of themes) {
             const attributes = definition.page[scheme];
             await model.setContent(
                 `<!doctype html><html lang="en" ${attributes}><style>${await definition.library()}</style>` +
+                    "<style>*, ::before, ::after { transition: none !important }</style>" +
                     `<body ${attributes}>${names.map(name => `<div data-sample="${name}">${definition.samples[name]}</div>`).join("")}`
             );
 
@@ -89,6 +102,7 @@ for (const theme of themes) {
                 if (name === "checkbox") {
                     await target.uncheck();
                     await target.blur();
+                    await page.mouse.move(0, 0);
                 }
                 const inherited = await target.evaluate(node => {
                     const { fontSize, lineHeight, color } = getComputedStyle(node.parentElement ?? node);
@@ -101,18 +115,29 @@ for (const theme of themes) {
                     inherited
                 );
 
-                const different = definition.differences?.[name] ?? {};
+                const { light, dark, ...both } = definition.differences?.[name] ?? {};
+                const different: Record<string, string | null> = { ...both, ...{ light, dark }[scheme] };
                 const except = new Set([
                     ...(place.without ?? []),
-                    ...(Array.isArray(different) ? different : (different[scheme] ?? []))
+                    ...Object.keys(different).filter(property => different[property] === null)
                 ]);
                 const wanted = [...properties, ...(place.also ?? [])].filter(
                     property => !except.has(property)
                 );
-                const sample = box.locator(":not(:has(*)):not(option), select").first();
-                expect
-                    .soft(await target.evaluate(styles, wanted), name)
-                    .toEqual(await sample.evaluate(styles, wanted));
+                const text = box.locator(":not(:has(*)):not(option), select").first();
+                const frame =
+                    (await box.locator("[data-frame]").count()) > 0 ? box.locator("[data-frame]") : text;
+                const pick = (isText: boolean) => wanted.filter(item => ofText.has(item) === isText);
+                for (const [property, value] of Object.entries(different))
+                    await (ofText.has(property) ? text : frame).evaluate(
+                        (node, [key, wish]) =>
+                            (node as HTMLElement).style.setProperty(key, wish, "important"),
+                        [property, value ?? ""] as const
+                    );
+                expect.soft(await target.evaluate(styles, wanted), name).toEqual({
+                    ...(await frame.evaluate(styles, pick(false))),
+                    ...(await text.evaluate(styles, pick(true)))
+                });
             }
             await context.close();
         });

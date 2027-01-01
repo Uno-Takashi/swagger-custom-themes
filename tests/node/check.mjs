@@ -23,7 +23,8 @@ assert.match(sheets[0], /swagger-ui\.css$/, "The theme comes last");
 assert.match(await get(sheets[1]), /^\/\*! swagger-custom-themes/);
 
 const files = readdirSync(dirname(fileURLToPath(import.meta.resolve("swagger-custom-themes/bootstrap.css"))));
-assert.equal(files.length, 8);
+const themes = readFileSync("themes.txt", "utf8").trim().split("\n");
+assert.deepEqual(files.toSorted(), themes.map(name => `${name}.css`).toSorted());
 for (const file of files) import.meta.resolve(`swagger-custom-themes/${file}`);
 process.stdout.write(`The example works with ${files.join(", ")}\n`);
 process.exit();

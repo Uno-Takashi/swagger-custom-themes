@@ -46,5 +46,5 @@ export default {
         label: '<label class="label">Name</label>',
         badge: '<span class="tag is-link">GET</span>'
     },
-    differences: { danger: ["color"], select: ["background-image"] }
+    differences: { danger: { color: "var(--bulma-danger-on-scheme)" }, select: { "background-image": null } }
 };

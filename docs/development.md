@@ -65,12 +65,13 @@ docker run --rm --init --ipc host --user "$(id -u):$(id -g)" -e HOME=/tmp -e FON
 
 1. Install it as a development dependency, with its exact version.
 2. Copy a folder in `themes/`. In `theme.mjs`: where the stylesheet is, how it writes light and dark, and the `map` from its
-   classes to `scripts/elements.mjs`.
+   classes to `scripts/elements.mjs`. `merge` writes selectors of several elements for the one Swagger UI has.
 3. In `theme.css`: the `--sk-*` variables from the library's own.
 4. `samples`: the library's markup for each part, from its documentation, for the comparison. A difference made on purpose goes
-   into `differences`, with its reason in `theme.css` and in [limits.md](limits.md).
-5. Add the name to `KITS` in `python/swagger_custom_themes/__init__.py` and to `pyproject.toml`, and the theme to `README.md`
-   and `CHANGELOG.md`.
+   into `differences` and into [limits.md](limits.md). `data-frame` marks the element with the frame, if that is not the one
+   with the text.
+5. Add the name to `KITS` in `python/swagger_custom_themes/__init__.py` and to `pyproject.toml`, the package to
+   `scripts/notices.mjs`, and the theme to `README.md` and `CHANGELOG.md`.
 
 ## Releasing
 

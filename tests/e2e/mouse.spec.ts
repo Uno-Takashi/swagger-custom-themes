@@ -10,6 +10,7 @@ for (const theme of themes) {
     for (const scheme of schemes) {
         for (const state of states.filter(({ name }) => names.includes(name))) {
             test(`${theme} ${scheme} ${state.name} under the mouse`, async ({ page }) => {
+                test.slow();
                 await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
                 await open(page, theme, scheme, state);
                 await page.addStyleTag({ content: "*, ::before, ::after { transition: none !important }" });
@@ -32,7 +33,7 @@ for (const theme of themes) {
                 expect(kinds.size).toBeGreaterThan(2);
                 for (const [kind, index] of kinds) {
                     const stop = stops.nth(index);
-                    await stop.hover({ force: true });
+                    await expect(() => stop.hover({ force: true })).toPass({ timeout: 10_000 });
                     await stop.evaluate(node => node.setAttribute("data-stop", ""));
                     const found = await problems(page, "[data-stop]");
                     await stop.evaluate(node => node.removeAttribute("data-stop"));

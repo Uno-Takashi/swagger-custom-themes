@@ -5,7 +5,7 @@
 ## Phase 1: Foundation
 
 - [x] T001 `merge` in `scripts/graft.mjs`, with `tests/unit/graft.test.ts`
-- [ ] T002 The frame and the text apart in `tests/e2e/fidelity.spec.ts`
+- [x] T002 The frame and the text apart in `tests/e2e/fidelity.spec.ts`
 
 ## Phase 2: User Story 2 - Element Plus (P1)
 

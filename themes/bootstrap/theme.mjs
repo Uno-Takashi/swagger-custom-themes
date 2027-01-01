@@ -22,7 +22,13 @@ export default {
     page: { light: 'data-bs-theme="light"', dark: 'data-bs-theme="dark"' },
     samples: { ...samples, badge: '<span class="badge text-bg-primary">GET</span>' },
     differences: {
-        secondary: { light: ["background-color"], dark: ["background-color", "color"] },
-        danger: { light: ["background-color"], dark: ["background-color", "color"] }
+        secondary: {
+            "background-color": "var(--bs-body-bg)",
+            dark: { color: "var(--bs-secondary-text-emphasis)" }
+        },
+        danger: {
+            "background-color": "var(--bs-body-bg)",
+            dark: { color: "var(--bs-danger-text-emphasis)" }
+        }
     }
 };
