@@ -14,7 +14,6 @@ permissions:
     contents: read
 
 env:
-    # Dependabot does not see this version; keep it equal to "packageManager" in package.json.
     PNPM_VERSION: 12.31.0
 
 jobs:
@@ -67,7 +66,6 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 15
         env:
-            # Dependabot does not see this version.
             GITLEAKS: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -149,7 +147,6 @@ jobs:
               with:
                   name: themes
                   path: dist
-            # Playwright's image has the browsers and their libraries.
             - name: Compare the pages with the libraries, and check them
               env:
                   BROWSER: ${{ matrix.browser }}
@@ -197,7 +194,6 @@ jobs:
             - run: pnpm preview build/preview
             - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
               with:
-                  # The artifact of an earlier attempt is still there.
                   name: github-pages-${{ github.run_attempt }}
                   path: build/preview
             - id: deployment

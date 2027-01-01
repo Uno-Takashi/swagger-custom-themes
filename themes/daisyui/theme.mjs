@@ -64,6 +64,5 @@ export default {
         checkbox: '<input class="checkbox checkbox-primary" type="checkbox">',
         badge: '<span class="badge badge-info">GET</span>'
     },
-    /** Said in theme.css, with the reason. */
     differences: { primary: { dark: ["color"] }, danger: ["color"] }
 };

@@ -1,6 +1,6 @@
 /*
- * After the library: everything it has no component for, drawn with the few values a theme says about itself (`--sk-*`, set
- * in themes/<name>/theme.css and listed in docs/configuration.md), and the arrangement of the parts.
+ * After the library: what it has no component for, drawn with the `--sk-*` variables of themes/<name>/theme.css, and the
+ * arrangement of the parts.
  */
 
 :root {
@@ -330,7 +330,7 @@ pre.microlight:focus-visible {
     color: var(--sk-link);
 }
 
-/* The bar with the address of the document. Its logo is white, so the bar is dark in both schemes. */
+/* The bar with the address of the document. */
 .topbar {
     padding: 0.625rem 0;
     background: var(--sk-bar);
@@ -681,7 +681,6 @@ select[multiple] option {
     padding: 0.125rem 0.5rem;
 }
 
-/* Swagger UI hides the checkboxes and paints squares; these are the real ones, which the keyboard reaches too. */
 input[type="checkbox"] {
     flex: none;
 }
@@ -748,7 +747,6 @@ input[type="checkbox"] {
     border-color: var(--sk-primary);
 }
 
-/* Code is light on dark in both schemes: Swagger UI writes the colours of its words into the page. */
 .opblock-body pre.microlight,
 .opblock .opblock-body pre.microlight,
 .highlight-code > .microlight,
@@ -915,7 +913,6 @@ section.models .model-box {
     border-top-color: var(--sk-primary);
 }
 
-/* On the colour of the message only its own text colour can be read. */
 .errors-wrapper .btn:not(:hover) {
     border-color: currentColor;
     background: transparent;

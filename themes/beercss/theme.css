@@ -32,7 +32,6 @@
     border-color: var(--error);
     color: var(--error);
 }
-/* Beer CSS draws the frame of a field around the element that holds it, which Swagger UI does not have. */
 input:not([type="checkbox"], [type="radio"], [type="file"]),
 textarea,
 select {

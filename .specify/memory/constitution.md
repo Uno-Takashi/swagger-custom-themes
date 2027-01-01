@@ -39,6 +39,7 @@ What all themes need is in `src/` and `scripts/`. A theme's folder holds only wh
 ## Development Workflow
 
 - Specifications live in `specs/` (Spec Kit). GitHub Flow with small pull requests; pictures of a visual change are attached.
+- Code and comments say what something is. Reasons, alternatives and history stand in the pull request and in `specs/`.
 - Gates before a change is done: `pnpm check`, and for changes to a stylesheet or a map `pnpm test:e2e`, to a package `pnpm test:python` and
   `pnpm test:node`.
 - Every pull request adds its entry under `## Unreleased` in `CHANGELOG.md`.
@@ -48,4 +49,4 @@ What all themes need is in `src/` and `scripts/`. A theme's folder holds only wh
 This constitution takes precedence over other conventions in the repository. Amendments are made in this file with a version
 bump (major: a principle is removed or redefined; minor: one is added; patch: wording).
 
-**Version**: 1.0.0 | **Ratified**: 2027-01-01 | **Last Amended**: 2027-01-01
+**Version**: 1.1.0 | **Ratified**: 2027-01-01 | **Last Amended**: 2027-01-01

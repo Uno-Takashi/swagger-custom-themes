@@ -1,7 +1,4 @@
-/**
- * Runs in the page: the contrast of an element's text to the colours behind it, as WCAG 2 counts it. axe gives no answer
- * where a picture or a gradient lies on the colour, as on daisyUI's buttons.
- */
+/** Runs in the page: the contrast of an element's text to the colours behind it, as WCAG 2 counts it. */
 export function contrastOf(node: Element): number {
     const canvas = new OffscreenCanvas(1, 1).getContext("2d", { willReadFrequently: true });
     if (!canvas) throw new Error("No canvas");

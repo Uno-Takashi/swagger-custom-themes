@@ -1,5 +1,4 @@
 allowBuilds:
     esbuild: true
     "@parcel/watcher": false
-    # Sends usage data to its makers when it is installed; swagger-ui-dist asks for it.
     "@scarf/scarf": false

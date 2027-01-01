@@ -20,12 +20,10 @@
     --sk-font: var(--bs-body-font-family);
     --sk-mono: var(--bs-font-monospace);
 }
-/* Red and grey can be read on white only. */
 .opblock-section-header .btn {
     --bs-btn-bg: var(--bs-body-bg);
 }
 @dark {
-    /* Bootstrap leaves its outline buttons as they are in the dark scheme; on its dark body they are too faint to read. */
     .btn:not(.execute, .cancel, .json-schema-form-item-remove, .auth-btn-wrapper .authorize) {
         --bs-btn-color: var(--bs-secondary-text-emphasis);
     }

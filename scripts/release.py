@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parents[1]
 CHANGELOG = ROOT / "CHANGELOG.md"
-PACKAGE = ROOT / "package.json"  # The version for npm and PyPI.
+PACKAGE = ROOT / "package.json"
 VERSION = re.compile(r'^( *"version": )"(\d+)\.(\d+)\.(\d+)"', re.MULTILINE)
 NOTES = """{entry}
 
@@ -65,7 +65,7 @@ def unreleased(lines: list[str], version: str) -> tuple[int, int]:
 
 
 def unwrap(lines: list[str]) -> str:
-    """One line for each paragraph and list item, because GitHub shows the line breaks of release notes."""
+    """One line for each paragraph and list item."""
     begins = re.compile(r"\s*([-*+] |\d+[.)] |#+ |[>|<]|$)")
     result: list[str] = []
     is_open = False

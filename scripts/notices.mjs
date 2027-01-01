@@ -26,7 +26,6 @@ const terms = readFileSync(join(modules, "bootstrap/LICENSE"), "utf8");
 const text = Object.entries(parts).map(([name, file]) => {
     const folder = join(modules, name);
     const licence = readdirSync(folder).find(entry => /^licen[cs]e/i.test(entry));
-    // Tabler's package has no licence file; its repository has this one.
     const words =
         licence && existsSync(join(folder, licence))
             ? readFileSync(join(folder, licence), "utf8")

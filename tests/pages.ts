@@ -1,6 +1,6 @@
 /**
  * The pages the tests, the pictures and the preview look at: the real Swagger UI with an API that uses everything it can
- * show. Nothing is fetched from the internet: a small server in this process has every file, and the API answers from here.
+ * show.
  */
 import { readFileSync } from "node:fs";
 import { createServer } from "node:http";

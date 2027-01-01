@@ -47,6 +47,5 @@ export default {
         checkbox: '<input class="input" type="checkbox">',
         label: '<label class="label">Name</label>'
     },
-    /** Said in theme.css, with the reason. */
     differences: { danger: ["color"] }
 };

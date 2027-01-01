@@ -1,4 +1,4 @@
-/** Everything the keyboard reaches shows it, and a checkbox works although Swagger UI hides its own. */
+/** Everything the keyboard reaches shows it, and checkboxes work. */
 import { expect, test } from "@playwright/test";
 import { open, states } from "../pages.ts";
 import { schemes, themes } from "./support.ts";
@@ -34,7 +34,6 @@ for (const theme of themes) {
                     const node = document.activeElement;
                     if (!(node instanceof HTMLElement) || node === document.body || node.tagName === "MAIN")
                         return "";
-                    // Some libraries draw it on the element around a field.
                     const places = [node, ...(node.parentElement ? [node.parentElement] : [])];
                     const after = places.map(lookAt).join();
                     node.blur();

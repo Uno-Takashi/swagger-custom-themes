@@ -11,13 +11,13 @@ export const readPackage = path =>
 
 export const versionOf = name => JSON.parse(readPackage(`${name}/package.json`)).version;
 
-/** Compiles CSS with Tailwind; `classes` are the ones to make, because no template mentions them. */
+/** Compiles CSS with Tailwind; `classes` are the ones to make. */
 export async function tailwind(css, classes) {
     const { compile } = await import("@tailwindcss/node");
     const compiler = await compile(css, { base: root, onDependency() {} });
     return compiler.build(classes);
 }
 
-/** A font of a package as part of the stylesheet: a theme is one file. */
+/** A font of a package as part of the stylesheet. */
 export const embedFont = (family, path) =>
     `@font-face { font-family: "${family}"; src: url("data:font/woff2;base64,${readFileSync(join(modules, path)).toString("base64")}") format("woff2"); }`;

@@ -1,9 +1,6 @@
 /*
- * The blank sheet under the library's rules. `all: revert` takes a part back to what the browser draws, as it would be on a
- * page without swagger-ui.css; the library then starts from where it always starts.
- *
- * The build puts `.swagger-ui` in front of every selector here and gives it the weight of one id: more than the rules of
- * swagger-ui.css, and less than any rule of a library, which has the same id and its own weight on top.
+ * The blank sheet under the library's rules: every part as the browser draws it. The build puts `.swagger-ui` in front of
+ * every selector, with the weight of one id.
  */
 
 .btn,

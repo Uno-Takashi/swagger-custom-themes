@@ -24,10 +24,7 @@
 .servers > label {
     font-weight: 600;
 }
-/*
- * Primer CSS 22 has no classes for a label and a flash message any more; GitHub draws them with React. These are its values
- * for them, in its own variables.
- */
+/* Labels and flash messages, with the variables of Primer. */
 .opblock-summary-method {
     border: 1px solid currentColor;
     border-radius: 2em;

@@ -1,6 +1,5 @@
 version: 2
 
-# cooldown: a version becomes an update candidate only a day after it is published.
 updates:
     - package-ecosystem: github-actions
       directory: /
@@ -16,7 +15,6 @@ updates:
           oxc: { patterns: ["oxlint", "oxfmt"] }
           tailwind: { patterns: ["tailwindcss", "@tailwindcss/*"] }
           primer: { patterns: ["@primer/*"] }
-      # A new major version of a library has other classes and is a change of its own (docs/versioning.md).
       ignore:
           - { dependency-name: "basecoat-css", update-types: ["version-update:semver-major"] }
           - { dependency-name: "beercss", update-types: ["version-update:semver-major"] }

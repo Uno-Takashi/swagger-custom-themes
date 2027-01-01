@@ -4,7 +4,6 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-# Named volumes (and their parents) may be created owned by root.
 for dir in node_modules .venv "$HOME/.local" "$HOME/.local/share" "$HOME/.local/share/pnpm" "$HOME/.cache" \
   "$HOME/.cache/ms-playwright" "$HOME/.cache/uv"; do
   if [[ -d "$dir" && ! -w "$dir" ]]; then

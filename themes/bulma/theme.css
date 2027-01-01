@@ -21,10 +21,8 @@
 }
 .btn.cancel:not(:hover),
 .btn.json-schema-form-item-remove:not(:hover) {
-    /* Its red for words on the page; the one of the outline is too faint to read. */
     color: var(--bulma-danger-on-scheme);
 }
-/* Bulma's arrow is a turned square after the box of the select; the same lines as a picture. */
 select:not([multiple]) {
     padding-inline-end: 2.5em;
     background-image:

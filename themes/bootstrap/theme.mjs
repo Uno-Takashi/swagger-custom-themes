@@ -21,7 +21,6 @@ export default {
     skip,
     page: { light: 'data-bs-theme="light"', dark: 'data-bs-theme="dark"' },
     samples: { ...samples, badge: '<span class="badge text-bg-primary">GET</span>' },
-    /** Said in theme.css, with the reason. */
     differences: {
         secondary: { light: ["background-color"], dark: ["background-color", "color"] },
         danger: { light: ["background-color"], dark: ["background-color", "color"] }

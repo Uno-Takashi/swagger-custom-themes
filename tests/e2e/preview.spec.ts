@@ -11,7 +11,6 @@ test("the preview shows every theme, in both schemes", async ({ page }) => {
     execFileSync(process.execPath, [join(root, "scripts/preview.ts"), folder]);
     const problems: string[] = [];
     page.on("pageerror", error => problems.push(error.message));
-    // In a folder, as on GitHub Pages.
     await page.route("http://preview.test/**", route => {
         const { pathname } = new URL(route.request().url());
         const path = pathname.replace("/swagger-custom-themes/", "") || "index.html";
