@@ -64,5 +64,8 @@ export default {
         checkbox: '<input class="checkbox checkbox-primary" type="checkbox">',
         badge: '<span class="badge badge-info">GET</span>'
     },
-    differences: { primary: { dark: ["color"] }, danger: ["color"] }
+    differences: {
+        primary: { dark: { color: "#fff" } },
+        danger: { color: "color-mix(in oklab, var(--color-error) 50%, var(--color-base-content))" }
+    }
 };

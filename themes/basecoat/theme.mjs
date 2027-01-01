@@ -47,5 +47,5 @@ export default {
         checkbox: '<input class="input" type="checkbox">',
         label: '<label class="label">Name</label>'
     },
-    differences: { danger: ["color"] }
+    differences: { danger: { color: "color-mix(in oklab, var(--destructive) 70%, var(--foreground))" } }
 };

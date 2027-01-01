@@ -14,5 +14,7 @@ export default {
     skip,
     page: { light: 'data-bs-theme="light"', dark: 'data-bs-theme="dark"' },
     samples,
-    differences: { primary: ["background-image"] }
+    differences: {
+        primary: { "background-image": "linear-gradient(rgb(255 255 255 / 0.12), transparent 30%)" }
+    }
 };
