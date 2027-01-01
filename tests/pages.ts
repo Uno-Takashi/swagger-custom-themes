@@ -76,7 +76,10 @@ export const states: State[] = [
             const toggles = page.locator(
                 "section.models .model-container .model-box-control[aria-expanded=false]"
             );
-            while ((await toggles.count()) > 0) await toggles.first().click();
+            do {
+                while ((await toggles.count()) > 0) await toggles.first().click();
+                await page.waitForTimeout(100);
+            } while ((await toggles.count()) > 0);
         }
     },
     {

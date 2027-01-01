@@ -145,7 +145,7 @@ A developer changes colours with a few variables, or makes a theme from another 
 - **SC-001**: For all eight themes and both schemes, the compared parts have the computed style of the library, except for the
   differences written down.
 - **SC-002**: The contrast check of all states in all themes and both schemes finds nothing, in three browser engines.
-- **SC-003**: No state is wider than a phone of 375 px.
+- **SC-003**: No state is wider than its window, from 320 to 1920 px, and each text that Swagger UI shows can be seen.
 - **SC-004**: A FastAPI developer needs one package, one import and one call.
 - **SC-005**: The packages work in empty projects, with the oldest and the newest versions they are said to support.
 

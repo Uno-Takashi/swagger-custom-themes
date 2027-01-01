@@ -33,15 +33,15 @@ Things worth knowing:
 
 ## Tests
 
-| Command                                          | What it does                                                                             |
-| ------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| `pnpm test`                                      | The rewriting of selectors, and what every stylesheet has to be                          |
-| `pnpm test:e2e fidelity`                         | Compares each part with the library, drawn from the library's own markup                 |
-| `pnpm test:e2e pages`                            | Every state in every theme: contrast, errors in the page, and nothing wider than a phone |
-| `pnpm test:e2e mouse`                            | Links and buttons can be read while the mouse is on them                                 |
-| `pnpm test:e2e keyboard`                         | Everything the keyboard reaches shows it                                                 |
-| `THEMES=oat pnpm test:e2e --project=chromium`    | One theme in one browser                                                                 |
-| `node scripts/sheet.ts oat,bulma dark form,body` | Pictures of states in `artifacts/sheet`, to look at                                      |
+| Command                                          | What it does                                                                                                                       |
+| ------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `pnpm test`                                      | The rewriting of selectors, and what every stylesheet has to be                                                                    |
+| `pnpm test:e2e fidelity`                         | Compares each part with the library, drawn from the library's own markup                                                           |
+| `pnpm test:e2e pages`                            | Every state in every theme: each text that Swagger UI shows can be seen and read, icons are drawn, and every window is wide enough |
+| `pnpm test:e2e mouse`                            | Links and buttons can be read while the mouse is on them                                                                           |
+| `pnpm test:e2e keyboard`                         | Everything the keyboard reaches shows it                                                                                           |
+| `THEMES=oat pnpm test:e2e --project=chromium`    | One theme in one browser                                                                                                           |
+| `node scripts/sheet.ts oat,bulma dark form,body` | Pictures of states in `artifacts/sheet`, to look at                                                                                |
 
 The jobs of CI run in the Dev Container with [act](https://github.com/nektos/act). Run them before a pull request:
 

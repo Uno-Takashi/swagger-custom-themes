@@ -1,7 +1,7 @@
 /** Links and buttons can be read while the mouse is on them. */
-import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import { open, states } from "../pages.ts";
+import { problems } from "./reading.ts";
 import { schemes, themes } from "./support.ts";
 
 const names = process.env["ALL"] ? states.map(({ name }) => name) : ["list", "try-it-out", "authorize"];
@@ -29,16 +29,13 @@ for (const theme of themes) {
                     });
                     if (!kinds.has(kind)) kinds.set(kind, index);
                 }
+                expect(kinds.size).toBeGreaterThan(2);
                 for (const [kind, index] of kinds) {
                     const stop = stops.nth(index);
                     await stop.hover({ force: true });
                     await stop.evaluate(node => node.setAttribute("data-stop", ""));
-                    const { violations } = await new AxeBuilder({ page })
-                        .include("[data-stop]")
-                        .withRules("color-contrast")
-                        .analyze();
+                    const found = await problems(page, "[data-stop]");
                     await stop.evaluate(node => node.removeAttribute("data-stop"));
-                    const found = violations.flatMap(({ nodes }) => nodes.map(node => node.any[0]?.message));
                     expect.soft(found, kind).toEqual([]);
                 }
             });
