@@ -9,7 +9,8 @@ import { join, normalize } from "node:path";
 import type { Page } from "@playwright/test";
 
 export const root = join(import.meta.dirname, "..");
-const swagger = join(root, "node_modules/swagger-ui-dist");
+/** SWAGGER_UI: the folder of another release, seen from the root of the repository. */
+const swagger = join(root, process.env["SWAGGER_UI"] ?? "node_modules/swagger-ui-dist");
 
 export type Scheme = "light" | "dark";
 export interface State {

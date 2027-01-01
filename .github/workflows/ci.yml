@@ -124,6 +124,40 @@ jobs:
                   path: packages
             - run: tests/node/run.sh packages/*.tgz
 
+    swagger-ui:
+        name: Swagger UI ${{ matrix.release }}
+        needs: checks
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        strategy:
+            fail-fast: false
+            matrix:
+                release: ["5.0", "5.9", "5.17", "5.25", "5.31"]
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+              with:
+                  node-version: lts/*
+            - run: npm install --global "pnpm@$PNPM_VERSION"
+            - run: pnpm install --frozen-lockfile
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: themes
+                  path: dist
+            - name: All themes on this release
+              env:
+                  RELEASE: ${{ matrix.release }}
+                  SWAGGER_UI: build/swagger-ui/node_modules/swagger-ui-dist
+              run: |
+                  npm install --prefix build/swagger-ui --ignore-scripts --no-audit --no-fund "swagger-ui-dist@$RELEASE"
+                  image="mcr.microsoft.com/playwright:v$(jq -r .version node_modules/@playwright/test/package.json)-noble"
+                  docker run --rm --init --ipc host --user "$(id -u):$(id -g)" \
+                      -e HOME=/tmp -e CI -e GITHUB_ACTIONS -e SWAGGER_UI -e FONTCONFIG_FILE="$PWD/tests/fonts.conf" \
+                      -v "$PWD:$PWD" -w "$PWD" "$image" \
+                      node_modules/.bin/playwright test fidelity pages keyboard --project=chromium
+
     browser:
         name: ${{ matrix.browser }} ${{ matrix.part }}/3
         needs: checks
@@ -168,7 +202,7 @@ jobs:
     publish:
         name: Publish the preview
         if: github.ref == 'refs/heads/main'
-        needs: [checks, secrets, python, node, browser]
+        needs: [checks, secrets, python, node, swagger-ui, browser]
         runs-on: ubuntu-latest
         timeout-minutes: 15
         permissions:
