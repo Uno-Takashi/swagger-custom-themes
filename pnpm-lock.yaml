@@ -213,8 +213,8 @@ importers:
         specifier: 6.7.5
         version: 6.7.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       basecoat-css:
-        specifier: 1.5.2
-        version: 1.5.2
+        specifier: 1.5.3
+        version: 1.5.3
       beercss:
         specifier: 5.0.4
         version: 5.0.4
@@ -1267,8 +1267,8 @@ packages:
     resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
     engines: {node: '>=4'}
 
-  basecoat-css@1.5.2:
-    resolution: {integrity: sha512-zjiFnRRMd+H5n9wX0k7eoIVT7Z1cUIKSCTimCealL71Po03Fp5crbo2bpxSqGcDhit+lPv2JtIIS6Q2DGiwtnQ==}
+  basecoat-css@1.5.3:
+    resolution: {integrity: sha512-m0rKzIptsmVa5DN3YTNSZJPGKLhxXfuVYRUiZ03sW7NXsUKNaqXxeFxuQLaxFmzRX1wszfv1VKkrRx+1U6OKgQ==}
 
   beercss@5.0.4:
     resolution: {integrity: sha512-Fjh+l4f3HlqukGlE4WmEHQRcsDjLE9G/uhWobwxXm/8J/mTOT9N1SiYXgnmZDErMniiqhtxA3qP5ob5zEI1zjg==}
@@ -2591,7 +2591,7 @@ snapshots:
 
   axe-core@4.14.1: {}
 
-  basecoat-css@1.5.2: {}
+  basecoat-css@1.5.3: {}
 
   beercss@5.0.4:
     dependencies:
