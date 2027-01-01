@@ -30,8 +30,7 @@ updates:
       directory: /
       schedule: { interval: monthly }
       cooldown: { default-days: 1 }
-      # uv.lock has one Django for old and one for new Python versions, which Dependabot cannot update.
-      ignore: [{ dependency-name: django }]
+      ignore: [{ dependency-name: django }, { dependency-name: httpx2 }]
       commit-message: { prefix: build }
     - package-ecosystem: devcontainers
       directory: /
