@@ -1248,9 +1248,9 @@ dev = [
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "django", specifier = ">=5.2" },
-    { name = "drf-spectacular", specifier = ">=0.28" },
-    { name = "fastapi", specifier = ">=0.115" },
+    { name = "django", specifier = ">=4.2" },
+    { name = "drf-spectacular", specifier = ">=0.27" },
+    { name = "fastapi", specifier = ">=0.109" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "httpx2", specifier = ">=2" },
     { name = "pytest", specifier = ">=9" },
