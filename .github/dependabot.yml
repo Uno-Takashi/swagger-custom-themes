@@ -21,6 +21,7 @@ updates:
           - { dependency-name: "bootstrap", update-types: ["version-update:semver-major"] }
           - { dependency-name: "bulma", update-types: ["version-update:semver-major"] }
           - { dependency-name: "daisyui", update-types: ["version-update:semver-major"] }
+          - { dependency-name: "element-plus", update-types: ["version-update:semver-major"] }
           - { dependency-name: "@knadh/oat", update-types: ["version-update:semver-major"] }
           - { dependency-name: "@primer/css", update-types: ["version-update:semver-major"] }
           - { dependency-name: "@tabler/core", update-types: ["version-update:semver-major"] }

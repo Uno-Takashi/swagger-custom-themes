@@ -29,7 +29,7 @@ script for the colour scheme. It has to stand after the stylesheet of Swagger UI
 
 | Argument |                                                                                                            |
 | -------- | ---------------------------------------------------------------------------------------------------------- |
-| `kit`    | `basecoat`, `beercss`, `bootstrap`, `bulma`, `daisyui`, `oat`, `primer` or `tabler`                        |
+| `kit`    | `basecoat`, `beercss`, `bootstrap`, `bulma`, `daisyui`, `element-plus`, `oat`, `primer` or `tabler`        |
 | `scheme` | `auto` follows the system of the visitor (the default); `light` and `dark` are fixed                       |
 | `nonce`  | For the script, if your site has a Content Security Policy: `{% swagger_ui_theme "oat" nonce=csp_nonce %}` |
 

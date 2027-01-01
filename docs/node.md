@@ -4,8 +4,8 @@
 npm install swagger-custom-themes
 ```
 
-The package has one stylesheet per theme and no code: `swagger-custom-themes/basecoat.css`, `beercss.css`, `bootstrap.css`,
-`bulma.css`, `daisyui.css`, `oat.css`, `primer.css` and `tabler.css`.
+The package has one stylesheet per theme and no code: `swagger-custom-themes/basecoat.css`, `beercss.css`,
+`bootstrap.css`, `bulma.css`, `daisyui.css`, `element-plus.css`, `oat.css`, `primer.css` and `tabler.css`.
 
 ## swagger-ui-express
 

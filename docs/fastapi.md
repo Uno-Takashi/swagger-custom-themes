@@ -16,7 +16,7 @@ setup(app, "bootstrap")
 
 | Argument   |                                                                                                                                                                                        |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `kit`      | `basecoat`, `beercss`, `bootstrap`, `bulma`, `daisyui`, `oat`, `primer` or `tabler`                                                                                                    |
+| `kit`      | `basecoat`, `beercss`, `bootstrap`, `bulma`, `daisyui`, `element-plus`, `oat`, `primer` or `tabler`                                                                                    |
 | `scheme`   | `auto` follows the system of the visitor (the default); `light` and `dark` are fixed                                                                                                   |
 | `docs_url` | The address of the page, if it is not `/docs`. The stylesheet is at `/theme.css` below it                                                                                              |
 | others     | Go to `get_swagger_ui_html()` of FastAPI, such as `swagger_js_url` and `swagger_css_url` for [your own copy of Swagger UI](https://fastapi.tiangolo.com/how-to/custom-docs-ui-assets/) |
