@@ -283,6 +283,7 @@ a:not(.nostyle, .btn, .topbar a),
 .authorization__btn {
     padding: 0 0.625rem;
 }
+.authorization__btn.unlocked,
 .authorization__btn .unlocked {
     opacity: 1;
 }
@@ -476,6 +477,9 @@ select {
 }
 .servers .computed-url {
     margin: 1rem 0;
+}
+.scheme-container .schemes > .auth-wrapper {
+    flex: 1 0 auto;
 }
 .auth-wrapper .authorize,
 .scheme-container .schemes .auth-wrapper .authorize {
@@ -845,9 +849,13 @@ section.models .model-box {
     font-weight: 600;
 }
 .model-hint {
+    display: none;
     border-radius: calc(var(--sk-radius) / 2);
     background: var(--sk-code);
     color: #f4f4f5;
+}
+.model-title:hover .model-hint {
+    display: block;
 }
 .json-schema-2020-12-accordion,
 .json-schema-2020-12-expand-deep-button {
@@ -980,6 +988,10 @@ section.models .model-box {
 
 /* Small screens */
 @media (width <= 40rem) {
+    .models .model-container {
+        margin-inline: 0.5rem;
+        overflow-x: auto;
+    }
     .topbar .topbar-wrapper {
         flex-flow: row wrap;
         justify-content: space-between;
