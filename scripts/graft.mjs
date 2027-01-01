@@ -235,11 +235,13 @@ const keys = list => new Set(list.map(text => keyOf(parser().astSync(text).first
 /**
  * @param {string} css The library's stylesheet.
  * @param {{ map: Record<string, string | string[]>, dark?: string[], light?: string[],
- *   skip?: RegExp }} options `map`: a class, element or attribute of the library -> what it is in Swagger UI. `dark` and
- *   `light`: how the library writes its schemes. `skip`: selectors that are left out although the map has them.
- * @returns {{ css: string, unused: string[] }} `unused`: entries of the map that no rule asked for.
+ *   merge?: [RegExp, string][], skip?: RegExp }} options `map`: a class, element or attribute of the library -> what it is
+ *   in Swagger UI. `dark` and `light`: how the library writes its schemes. `merge`: selectors of several elements, written
+ *   for the one Swagger UI has; applied before `skip` and `map`. `skip`: selectors that are left out although the map has
+ *   them.
+ * @returns {{ css: string, unused: string[] }} `unused`: entries of `map` and `merge` that no rule asked for.
  */
-export function graft(css, { map: entries, dark = [], light = [], skip }) {
+export function graft(css, { map: entries, dark = [], light = [], merge = [], skip }) {
     const flat = transform({
         filename: "library.css",
         code: Buffer.from(css),
@@ -251,6 +253,13 @@ export function graft(css, { map: entries, dark = [], light = [], skip }) {
     const map = normaliseMap(entries);
     const scheme = { map, dark: keys(dark), light: keys(light) };
     const seen = new Set();
+    const merged = new Set();
+    const asOne = selector =>
+        merge.reduce((text, [from, to]) => {
+            const result = text.replaceAll(from, to);
+            if (result !== text) merged.add(from);
+            return result;
+        }, selector);
 
     dissolveLayers(root);
 
@@ -265,7 +274,7 @@ export function graft(css, { map: entries, dark = [], light = [], skip }) {
         if (rule.parent.type === "atrule" && rule.parent.name.endsWith("keyframes")) return;
 
         const selectors = parser()
-            .astSync(rule.selector)
+            .astSync(asOne(rule.selector))
             .nodes.filter(selector => skip === undefined || !skip.test(selector.toString().trim()))
             .map(selector => {
                 const text = selector.toString().trim();
@@ -290,7 +299,11 @@ export function graft(css, { map: entries, dark = [], light = [], skip }) {
 
     removeEmpty(root);
 
-    return { css: root.toString(), unused: [...map.keys()].filter(key => !seen.has(key)) };
+    const unused = [
+        ...[...map.keys()].filter(key => !seen.has(key)),
+        ...merge.filter(([from]) => !merged.has(from)).map(([from]) => String(from))
+    ];
+    return { css: root.toString(), unused };
 }
 
 function removeEmpty(root) {

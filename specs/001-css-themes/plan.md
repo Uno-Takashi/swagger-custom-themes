@@ -35,7 +35,7 @@ drf-spectacular; an Express server for the npm package
 
 | Principle                          | How it is kept                                                                             |
 | ---------------------------------- | ------------------------------------------------------------------------------------------ |
-| I. The Library's Own Rules         | `scripts/graft.mjs` moves published rules; `theme.css` holds the exceptions, with reasons  |
+| I. The Library's Own Rules         | `scripts/graft.mjs` moves published rules; `theme.css` holds the exceptions                |
 | II. One Stylesheet                 | The build refuses outside references; a unit test looks for rules outside of `.swagger-ui` |
 | III. Proven, Not Claimed           | `fidelity`, `pages` and `keyboard` tests; the packages are tested in empty projects        |
 | IV. Usable by Everyone             | Contrast in every state, visible focus, and the width of a phone                           |
