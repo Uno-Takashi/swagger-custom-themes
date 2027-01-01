@@ -9,8 +9,8 @@
 
 ## Phase 2: User Story 2 - Element Plus (P1)
 
-- [ ] T003 [US2] `themes/element-plus/`
-- [ ] T004 [US2] The lists of themes in the packages and the documents
+- [x] T003 [US2] `themes/element-plus/`
+- [x] T004 [US2] The lists of themes in the packages and the documents
 
 ## Phase 3: User Story 1 - Ant Design (P1)
 

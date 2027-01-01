@@ -1,4 +1,4 @@
-"""Themes for Swagger UI from CSS libraries, for Python servers.
+"""Themes for Swagger UI from UI libraries, for Python servers.
 
 `swagger_custom_themes.fastapi.setup()` themes the page of FastAPI, the template tag `swagger_ui_theme` one of Django.
 For any other server, `head()` gives the HTML to put after the stylesheet of Swagger UI.
@@ -13,7 +13,17 @@ __all__ = ["KITS", "Scheme", "css", "head", "path"]
 __version__ = version("swagger-custom-themes")
 
 Scheme = Literal["auto", "light", "dark"]
-KITS = ("basecoat", "beercss", "bootstrap", "bulma", "daisyui", "oat", "primer", "tabler")
+KITS = (
+    "basecoat",
+    "beercss",
+    "bootstrap",
+    "bulma",
+    "daisyui",
+    "element-plus",
+    "oat",
+    "primer",
+    "tabler",
+)
 
 # Swagger UI is dark while <html> has this class.
 _SCRIPTS = {

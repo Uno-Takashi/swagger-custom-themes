@@ -14,6 +14,7 @@ const parts = {
     bootstrap: "bootstrap.css and, as part of Tabler, tabler.css",
     bulma: "bulma.css",
     daisyui: "daisyui.css",
+    "element-plus": "element-plus.css",
     "@knadh/oat": "oat.css",
     "@primer/css": "primer.css",
     "@primer/primitives": "primer.css",

@@ -1,0 +1,133 @@
+:root {
+    --el-form-label-font-size: var(--el-font-size-base);
+    --sk-page: var(--el-bg-color);
+    --sk-surface: var(--el-bg-color-overlay);
+    --sk-raised: var(--el-fill-color-light);
+    --sk-text: var(--el-text-color-primary);
+    --sk-muted: var(--el-text-color-regular);
+    --sk-border: var(--el-border-color-light);
+    --sk-primary: color-mix(in srgb, var(--el-color-primary) 75%, #000);
+    --sk-link: color-mix(in srgb, var(--el-color-primary) 70%, #000);
+    --sk-info: color-mix(in srgb, var(--el-color-primary) 70%, #000);
+    --sk-success: color-mix(in srgb, var(--el-color-success) 60%, #000);
+    --sk-warning: color-mix(in srgb, var(--el-color-warning) 60%, #000);
+    --sk-accent: color-mix(
+        in srgb,
+        color-mix(in srgb, var(--el-color-primary), var(--el-color-success)) 60%,
+        #000
+    );
+    --sk-danger: color-mix(in srgb, var(--el-color-danger) 70%, #000);
+    --sk-bar: #1d1e1f;
+    --sk-on-bar: #e5eaf3;
+    --sk-code: #1d1e1f;
+    --sk-radius: var(--el-border-radius-base);
+    --sk-size: var(--el-font-size-base);
+    --sk-font: var(--el-font-family);
+    --sk-mono: Menlo, Monaco, Consolas, "Courier New", monospace;
+}
+@dark {
+    :root {
+        --sk-muted: var(--el-text-color-secondary);
+        --sk-primary: var(--el-color-primary);
+        --sk-link: var(--el-color-primary);
+        --sk-info: var(--el-color-primary);
+        --sk-success: var(--el-color-success);
+        --sk-warning: var(--el-color-warning);
+        --sk-accent: color-mix(in srgb, var(--el-color-primary), var(--el-color-success));
+        --sk-danger: var(--el-color-danger);
+        --sk-code: #0a0a0a;
+    }
+}
+.btn {
+    --el-button-hover-text-color: var(--sk-link);
+}
+.btn + .btn {
+    margin-inline-start: 0;
+}
+.btn.execute,
+.auth-btn-wrapper .btn.authorize,
+.download-url-button {
+    --el-button-hover-text-color: var(--el-color-white);
+    --el-button-bg-color: color-mix(in srgb, var(--el-color-primary) 75%, #000);
+    --el-button-border-color: var(--el-button-bg-color);
+    --el-button-hover-bg-color: color-mix(in srgb, var(--el-color-primary) 65%, #000);
+    --el-button-hover-border-color: var(--el-button-hover-bg-color);
+    --el-button-active-bg-color: color-mix(in srgb, var(--el-color-primary) 55%, #000);
+    --el-button-active-border-color: var(--el-button-active-bg-color);
+}
+.btn.cancel,
+.btn.json-schema-form-item-remove {
+    --el-button-text-color: var(--sk-danger);
+    --el-button-hover-text-color: var(--el-color-white);
+    --el-button-hover-bg-color: color-mix(in srgb, var(--el-color-danger) 75%, #000);
+    --el-button-hover-border-color: var(--el-button-hover-bg-color);
+}
+input:not([type="checkbox"], [type="radio"], [type="file"]) {
+    height: 32px;
+    border: 0;
+    outline: none;
+    color: var(--el-input-text-color);
+    line-height: var(--el-input-inner-height);
+}
+input[type="file"] {
+    padding-block: 4px;
+}
+textarea {
+    border: 0;
+}
+.response-control-media-type--accept-controller select:not(:focus) {
+    box-shadow: 0 0 0 1px var(--sk-success) inset;
+}
+select {
+    border: 0;
+    outline: none;
+    color: var(--el-text-color-regular);
+}
+select:not([multiple]) {
+    appearance: none;
+    padding-inline-end: 32px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024' fill='%238a8d93'%3E%3Cpath d='M831.872 340.864 512 652.672 192.128 340.864a30.592 30.592 0 0 0-42.752 0 29.12 29.12 0 0 0 0 41.6L489.664 714.24a32 32 0 0 0 44.672 0l340.288-331.712a29.12 29.12 0 0 0 0-41.728 30.592 30.592 0 0 0-42.752 0z'/%3E%3C/svg%3E");
+    background-position: right 12px center;
+    background-repeat: no-repeat;
+    background-size: 14px;
+}
+select:not([multiple]) option {
+    background: var(--el-bg-color-overlay);
+}
+input[type="checkbox"] {
+    appearance: none;
+    margin: 0;
+}
+table.parameters,
+table.responses-table,
+table.headers,
+.renderedMarkdown table {
+    --el-table-header-text-color: var(--sk-muted);
+}
+table.parameters :is(th, td),
+table.responses-table :is(th, td),
+table.headers :is(th, td),
+.renderedMarkdown :is(th, td) {
+    padding-inline: 12px;
+}
+.opblock-summary-method {
+    color: var(--sk-method);
+}
+.opblock-patch:not(.opblock-deprecated) .opblock-summary-method {
+    --el-tag-bg-color: color-mix(in srgb, var(--sk-method) 10%, var(--sk-surface));
+    --el-tag-border-color: color-mix(in srgb, var(--sk-method) 20%, var(--sk-surface));
+}
+.errors-wrapper,
+.auth-container .errors {
+    display: block;
+    color: var(--sk-danger);
+    font-family: var(--sk-font);
+}
+.opblock,
+section.models {
+    display: block;
+}
+.modal-ux {
+    border: 0;
+    box-shadow: var(--el-box-shadow);
+}

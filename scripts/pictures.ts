@@ -46,7 +46,7 @@ async function overview(
             `<figure><figcaption>${titles.get(theme)}</figcaption><img src="data:image/png;base64,${taken[index]?.toString("base64")}"></figure>`
     );
     const cell = 1880 / columns;
-    const page = await browser.newPage({ viewport: { width: 1880 + 16 * (columns + 1), height: 600 } });
+    const page = await browser.newPage({ viewport: { width: 1880 + 16 * (columns + 1), height: 100 } });
     await page.setContent(
         `<style>body{margin:16px;display:grid;gap:16px;grid-template-columns:repeat(${columns},${cell}px);background:#fff;font:600 18px sans-serif}` +
             `figure{margin:0}img{display:block;box-sizing:border-box;width:100%;margin-top:6px;border:1px solid #d0d0d0}</style>${cells.join("")}`
@@ -56,8 +56,8 @@ async function overview(
 }
 
 await Promise.all([
-    overview("overview-light.png", "light", "try-it-out", 960, 760, 4),
-    overview("overview-dark.png", "dark", "try-it-out", 960, 760, 4),
-    overview("phone.png", "light", "list", 390, 780, 8)
+    overview("overview-light.png", "light", "try-it-out", 960, 760, 5),
+    overview("overview-dark.png", "dark", "try-it-out", 960, 760, 5),
+    overview("phone.png", "light", "list", 390, 780, 10)
 ]);
 await browser.close();
