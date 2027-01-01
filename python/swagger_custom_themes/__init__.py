@@ -14,6 +14,7 @@ __version__ = version("swagger-custom-themes")
 
 Scheme = Literal["auto", "light", "dark"]
 KITS = (
+    "antd",
     "basecoat",
     "beercss",
     "bootstrap",

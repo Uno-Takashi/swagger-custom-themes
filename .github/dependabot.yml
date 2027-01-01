@@ -15,7 +15,9 @@ updates:
           oxc: { patterns: ["oxlint", "oxfmt"] }
           tailwind: { patterns: ["tailwindcss", "@tailwindcss/*"] }
           primer: { patterns: ["@primer/*"] }
+          react: { patterns: ["react", "react-dom"] }
       ignore:
+          - { dependency-name: "antd", update-types: ["version-update:semver-major"] }
           - { dependency-name: "basecoat-css", update-types: ["version-update:semver-major"] }
           - { dependency-name: "beercss", update-types: ["version-update:semver-major"] }
           - { dependency-name: "bootstrap", update-types: ["version-update:semver-major"] }

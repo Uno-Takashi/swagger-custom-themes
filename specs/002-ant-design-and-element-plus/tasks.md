@@ -14,12 +14,12 @@
 
 ## Phase 3: User Story 1 - Ant Design (P1)
 
-- [ ] T005 [US1] The stylesheet with the dark values in `themes/antd/library.mjs`
-- [ ] T006 [US1] `themes/antd/theme.mjs` and `themes/antd/theme.css`
-- [ ] T007 [US1] The lists of themes in the packages and the documents
+- [x] T005 [US1] The stylesheet with the dark values in `themes/antd/library.mjs`
+- [x] T006 [US1] `themes/antd/theme.mjs` and `themes/antd/theme.css`
+- [x] T007 [US1] The lists of themes in the packages and the documents
 
 ## Phase 4: User Story 3 - The packages (P1)
 
-- [ ] T008 [US3] The licences in `THIRD_PARTY_NOTICES.md`
-- [ ] T009 [US3] The tests of both packages with the new themes
-- [ ] T010 The pictures in `docs/images/`
+- [x] T008 [US3] The licences in `THIRD_PARTY_NOTICES.md`
+- [x] T009 [US3] The tests of both packages with the new themes
+- [x] T010 The pictures in `docs/images/`
