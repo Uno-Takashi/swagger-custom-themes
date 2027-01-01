@@ -1,6 +1,6 @@
 # Contract: the stylesheets
 
-- Names: `basecoat.css`, `beercss.css`, `bootstrap.css`, `bulma.css`, `daisyui.css`, `element-plus.css`, `oat.css`,
+- Names: `antd.css`, `basecoat.css`, `beercss.css`, `bootstrap.css`, `bulma.css`, `daisyui.css`, `element-plus.css`, `oat.css`,
   `primer.css`, `tabler.css`; in
   npm as `swagger-custom-themes/<name>.css` and `dist/<name>.css`, in Python as the static file `swagger_custom_themes/<name>.css`.
 - It stands after the stylesheet of Swagger UI, in the page or in a `<style>`.

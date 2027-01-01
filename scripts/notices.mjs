@@ -9,6 +9,7 @@ Copyright (c) 2018-2026 The Tabler Authors
 
 `;
 const parts = {
+    antd: "antd.css",
     "basecoat-css": "basecoat.css",
     beercss: "beercss.css",
     bootstrap: "bootstrap.css and, as part of Tabler, tabler.css",

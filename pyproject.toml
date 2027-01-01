@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "swagger-custom-themes"
 dynamic = ["version", "readme"]
-description = "Themes for Swagger UI from UI libraries, for FastAPI, Django and other servers: Basecoat, Beer CSS, Bootstrap, Bulma, daisyUI, Element Plus, Oat UI, Primer CSS, Tabler"
+description = "Themes for Swagger UI from UI libraries, for FastAPI, Django and other servers: Ant Design, Basecoat, Beer CSS, Bootstrap, Bulma, daisyUI, Element Plus, Oat UI, Primer CSS, Tabler"
 license = "MIT"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 authors = [{ name = "Uno-Takashi" }]
@@ -76,6 +76,7 @@ artifacts = ["/dist/*.css"]
 packages = ["python/swagger_custom_themes"]
 
 [tool.hatch.build.targets.wheel.force-include]
+"dist/antd.css" = "swagger_custom_themes/static/swagger_custom_themes/antd.css"
 "dist/basecoat.css" = "swagger_custom_themes/static/swagger_custom_themes/basecoat.css"
 "dist/beercss.css" = "swagger_custom_themes/static/swagger_custom_themes/beercss.css"
 "dist/bootstrap.css" = "swagger_custom_themes/static/swagger_custom_themes/bootstrap.css"

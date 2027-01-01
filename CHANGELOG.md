@@ -4,5 +4,5 @@ All notable changes to this project are listed here. The versions follow [Semant
 
 ## Unreleased
 
-- The first version: themes for Swagger UI from Basecoat, Beer CSS, Bootstrap, Bulma, daisyUI, Element Plus, Oat UI,
+- The first version: themes for Swagger UI from Ant Design, Basecoat, Beer CSS, Bootstrap, Bulma, daisyUI, Element Plus, Oat UI,
   Primer CSS and Tabler, light and dark, on npm and PyPI, with helpers for FastAPI and Django.
