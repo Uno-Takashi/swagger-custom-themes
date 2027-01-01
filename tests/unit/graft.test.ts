@@ -41,6 +41,15 @@ describe("graft", () => {
         expect(run(".btn:not(.navbar) { color: red }")).toContain(":where(.swagger-ui .btn):not(._) {");
     });
 
+    it("writes a part of several elements for the one Swagger UI has", () => {
+        const merge: [RegExp, string][] = [[/\.box\.is-on \.mark/g, ".mark:checked"]];
+        const options = { map: { ".mark": ".swagger-ui input" }, merge };
+        expect(run(".box.is-on .mark::after { top: 0 } .box .mark { top: 1px }", options)).toBe(
+            ":not(#_):where(.swagger-ui input):not(._):checked:after { top: 0; }"
+        );
+        expect(graft(".mark { top: 0 }", options).unused).toEqual([String(merge[0]?.[0])]);
+    });
+
     it("writes the dark scheme the way Swagger UI does", () => {
         const dark = { dark: ["[data-t=dark]"] };
         const css = run("[data-t=dark] { --x: 1 } [data-t=dark] .btn { color: red }", dark);

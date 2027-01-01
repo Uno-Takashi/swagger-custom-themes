@@ -8,7 +8,7 @@ pnpm install
 pnpm check
 ```
 
-`pnpm check` ends with eight files in `dist/`.
+`pnpm check` ends with a stylesheet for each theme in `dist/`.
 
 | Story                     | Check                                                                 |
 | ------------------------- | --------------------------------------------------------------------- |

@@ -5,8 +5,9 @@
 ### I. The Library's Own Rules
 
 A theme is made from the stylesheet its library publishes. The build moves the rules to the elements of Swagger UI; nobody copies
-values by hand or draws something that only looks alike. A library whose look needs its JavaScript or its own markup is not
-made into a theme. Where a library has no part for something, its variables are used, and the documentation says so.
+values by hand or draws something that only looks alike. A library may be made for a JavaScript framework if the stylesheet
+it publishes holds its look; otherwise it is not made into a theme. A part that it draws with several elements is written for the
+one Swagger UI has. Where a library has no part for something, its variables are used, and the documentation says so.
 
 ### II. One Stylesheet
 
@@ -49,4 +50,4 @@ What all themes need is in `src/` and `scripts/`. A theme's folder holds only wh
 This constitution takes precedence over other conventions in the repository. Amendments are made in this file with a version
 bump (major: a principle is removed or redefined; minor: one is added; patch: wording).
 
-**Version**: 1.1.0 | **Ratified**: 2027-01-01 | **Last Amended**: 2027-01-01
+**Version**: 1.2.0 | **Ratified**: 2027-01-01 | **Last Amended**: 2027-01-01
