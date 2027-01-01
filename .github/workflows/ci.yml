@@ -85,7 +85,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                python: ["3.10", "3.12", "3.14"]
+                python: ["3.10", "3.11", "3.12", "3.13", "3.14", "3.15", "pypy3.11"]
                 resolution: [highest]
                 include:
                     - { python: "3.10", resolution: lowest-direct }
@@ -107,17 +107,21 @@ jobs:
                   uv run --with packages/*.whl pytest
 
     node:
-        name: The npm package with swagger-ui-express
+        name: The npm package with swagger-ui-express, Node.js ${{ matrix.node }}
         needs: checks
         runs-on: ubuntu-latest
         timeout-minutes: 15
+        strategy:
+            fail-fast: false
+            matrix:
+                node: [20, 22, 24, 26]
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
             - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
               with:
-                  node-version: lts/*
+                  node-version: ${{ matrix.node }}
             - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
               with:
                   name: packages
