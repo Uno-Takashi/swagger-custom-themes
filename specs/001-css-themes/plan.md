@@ -21,7 +21,7 @@ libraries as development dependencies with exact versions. The packages themselv
 **Testing**: Vitest for the rewriting; Playwright with axe on the real Swagger UI; pytest with FastAPI, Django and
 drf-spectacular; an Express server for the npm package
 
-**Target Platform**: Swagger UI 5.36; Chromium, Firefox and WebKit
+**Target Platform**: Swagger UI 5.0 or later; Chromium, Firefox and WebKit
 
 **Project Type**: Build tool with stylesheets as its product, in two packages
 

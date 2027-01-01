@@ -151,8 +151,7 @@ A developer changes colours with a few variables, or makes a theme from another 
 
 ## Assumptions
 
-- Swagger UI 5 with the class names of 5.36. They are no public interface, so another version is supported only after the tests
-  pass on it.
+- Swagger UI 5.0 or later. Its class names are no public interface, so the tests run on releases from 5.0 to the newest one.
 - Browsers know `:has()`, `:where()` and `color-mix()`.
 - Out of scope: ReDoc, Scalar and other viewers; changes to the markup of Swagger UI; libraries that need their JavaScript or
   React for their look.

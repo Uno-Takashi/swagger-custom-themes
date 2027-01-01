@@ -86,6 +86,10 @@ for (const theme of themes) {
                     opened = place.state;
                 }
                 const target = page.locator(place.target).first();
+                if (name === "checkbox") {
+                    await target.uncheck();
+                    await target.blur();
+                }
                 const inherited = await target.evaluate(node => {
                     const { fontSize, lineHeight, color } = getComputedStyle(node.parentElement ?? node);
                     const line = Number.parseFloat(lineHeight) / Number.parseFloat(fontSize);

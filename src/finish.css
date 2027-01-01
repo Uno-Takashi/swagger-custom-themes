@@ -134,6 +134,8 @@ li,
 .responses-inner h4,
 .responses-inner h5,
 .parameter__name,
+.parameter__empty_value_toggle,
+.scheme-container .schemes > label,
 .scheme-container .schemes > .schemes-server-container > label,
 .scopes h2,
 .modal-ux-content p,
@@ -438,18 +440,23 @@ select {
     background: var(--sk-surface);
     box-shadow: none;
 }
+.scheme-container .schemes {
+    flex-wrap: wrap;
+}
+.scheme-container .schemes > label,
 .scheme-container .schemes > .schemes-server-container > label,
 .servers > label {
     margin: 0;
 }
 .servers > label select,
+.scheme-container .schemes > label select,
 .scheme-container .schemes > .schemes-server-container > label select {
     width: auto;
     min-width: 8rem;
     max-width: 100%;
     text-transform: none;
 }
-.schemes-server-container,
+.scheme-container .schemes > div,
 .schemes-server-container > div,
 .servers,
 .servers > label {
