@@ -43,6 +43,13 @@ Things worth knowing:
 | `THEMES=oat pnpm test:e2e --project=chromium`    | One theme in one browser                                                                 |
 | `node scripts/sheet.ts oat,bulma dark form,body` | Pictures of states in `artifacts/sheet`, to look at                                      |
 
+The jobs of CI run in the Dev Container with [act](https://github.com/nektos/act). Run them before a pull request:
+
+```bash
+bash scripts/act.sh                                # all jobs
+bash scripts/act.sh -j browser --matrix browser:webkit
+```
+
 Many instances of Firefox at once sometimes never finish loading a page. Up to ten were reliable on a
 machine with 32 cores.
 

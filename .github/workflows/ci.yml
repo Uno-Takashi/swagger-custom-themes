@@ -21,6 +21,8 @@ jobs:
         name: Types, lint, format, unit tests and build
         runs-on: ubuntu-latest
         timeout-minutes: 15
+        outputs:
+            playwright: ${{ steps.playwright.outputs.image }}
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -31,6 +33,9 @@ jobs:
             - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
             - run: npm install --global "pnpm@$PNPM_VERSION"
             - run: pnpm install --frozen-lockfile
+            - id: playwright
+              name: The image with the browsers of this version of Playwright
+              run: echo "image=mcr.microsoft.com/playwright:v$(jq -r .version node_modules/@playwright/test/package.json)-noble" >> "$GITHUB_OUTPUT"
             - run: pnpm typecheck
             - run: pnpm lint
             - run: pnpm format:check
@@ -74,8 +79,10 @@ jobs:
                   fetch-depth: 0
             - name: No keys or tokens in the history
               run: |
-                  docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" "$GITLEAKS" \
-                    git /repo --config /repo/.gitleaks.toml --log-opts=HEAD --redact --verbose --no-banner
+                  container=$(docker create --user 0 "$GITLEAKS" \
+                      git /repo --config /repo/.gitleaks.toml --log-opts=HEAD --redact --verbose --no-banner)
+                  docker cp --quiet . "$container:/repo"
+                  docker start --attach "$container"
 
     python:
         name: Python ${{ matrix.python }}, ${{ matrix.resolution }} versions
@@ -133,6 +140,11 @@ jobs:
         needs: checks
         runs-on: ubuntu-latest
         timeout-minutes: 30
+        container:
+            image: ${{ needs.checks.outputs.playwright }}
+            options: --ipc=host
+        env:
+            HOME: /root
         strategy:
             fail-fast: false
             matrix:
@@ -141,9 +153,6 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
-            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-              with:
-                  node-version: lts/*
             - run: npm install --global "pnpm@$PNPM_VERSION"
             - run: pnpm install --frozen-lockfile
             - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -156,17 +165,19 @@ jobs:
                   SWAGGER_UI: build/swagger-ui/node_modules/swagger-ui-dist
               run: |
                   npm install --prefix build/swagger-ui --ignore-scripts --no-audit --no-fund "swagger-ui-dist@$RELEASE"
-                  image="mcr.microsoft.com/playwright:v$(jq -r .version node_modules/@playwright/test/package.json)-noble"
-                  docker run --rm --init --ipc host --user "$(id -u):$(id -g)" \
-                      -e HOME=/tmp -e CI -e GITHUB_ACTIONS -e SWAGGER_UI -e FONTCONFIG_FILE="$PWD/tests/fonts.conf" \
-                      -v "$PWD:$PWD" -w "$PWD" "$image" \
-                      node_modules/.bin/playwright test fidelity pages keyboard --project=chromium
+                  export FONTCONFIG_FILE="$PWD/tests/fonts.conf"
+                  pnpm exec playwright test fidelity pages keyboard --project=chromium
 
     browser:
         name: ${{ matrix.browser }} ${{ matrix.part }}/3
         needs: checks
         runs-on: ubuntu-latest
-        timeout-minutes: 20
+        timeout-minutes: 30
+        container:
+            image: ${{ needs.checks.outputs.playwright }}
+            options: --ipc=host
+        env:
+            HOME: /root
         strategy:
             fail-fast: false
             matrix:
@@ -176,9 +187,6 @@ jobs:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
-            - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-              with:
-                  node-version: lts/*
             - run: npm install --global "pnpm@$PNPM_VERSION"
             - run: pnpm install --frozen-lockfile
             - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
@@ -190,11 +198,8 @@ jobs:
                   BROWSER: ${{ matrix.browser }}
                   PART: ${{ matrix.part }}
               run: |
-                  image="mcr.microsoft.com/playwright:v$(jq -r .version node_modules/@playwright/test/package.json)-noble"
-                  docker run --rm --init --ipc host --user "$(id -u):$(id -g)" \
-                      -e HOME=/tmp -e CI -e GITHUB_ACTIONS -e FONTCONFIG_FILE="$PWD/tests/fonts.conf" \
-                      -v "$PWD:$PWD" -w "$PWD" "$image" \
-                      node_modules/.bin/playwright test --project="$BROWSER" --shard="$PART/3"
+                  export FONTCONFIG_FILE="$PWD/tests/fonts.conf"
+                  pnpm exec playwright test --project="$BROWSER" --shard="$PART/3"
             - if: ${{ !cancelled() }}
               uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
               with:
