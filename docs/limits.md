@@ -20,16 +20,16 @@ What the themes do not do, and what was decided on purpose.
 The comparison (`tests/e2e/fidelity.spec.ts`) covers buttons, fields, selects, checkboxes, badges, tables and messages, as far
 as a library has them. On purpose, these differ:
 
-| Theme     | Difference                                                                                                               |
-| --------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Basecoat  | The red of "Cancel" is darker: Basecoat's is too faint on its own tint. Links in the description have a line.            |
-| Beer CSS  | The frame of a field belongs to the element around it in Beer CSS. Swagger UI has no such element, so the field has it.  |
-| Bootstrap | Outline buttons have the colour of the page behind them, and lighter words in the dark scheme, so that they can be read. |
-| Bulma     | "Cancel" has Bulma's red for words. The arrow of a select is a picture of Bulma's.                                       |
-| daisyUI   | The words on the main button are white in the dark scheme instead of a very light blue. "Cancel" is darker.              |
-| Oat       | The red text of a message is a little darker.                                                                            |
-| Primer    | Primer CSS 22 has no classes for labels and messages any more. They are written here, with Primer's variables.           |
+| Theme     | Difference                                                                                                                                                                                |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Basecoat  | The red of "Cancel" is darker: Basecoat's is too faint on its own tint. Links in the description have a line.                                                                             |
+| Beer CSS  | The frame of a field belongs to the element around it in Beer CSS. Swagger UI has no such element, so the field has it.                                                                   |
+| Bootstrap | Outline buttons have the colour of the page behind them, and lighter words in the dark scheme, so that they can be read.                                                                  |
+| Bulma     | "Cancel" has Bulma's red for words. The arrow of a select is a picture of Bulma's.                                                                                                        |
+| daisyUI   | The words on the main button are white in the dark scheme instead of a very light blue. "Cancel" is darker.                                                                               |
+| Oat       | The red text of a message is a little darker.                                                                                                                                             |
+| Primer    | Primer CSS 22 has no classes for labels and messages any more. They are written here, with Primer's variables. The main button is darker under the mouse in the dark scheme, not lighter. |
 
 ## Contrast
 
-Text has at least 4.5:1 on every tested page. Placeholders follow the library; Bulma's are fainter than that.
+Text has at least 4.5:1 on every tested page, also on links and buttons under the mouse. Placeholders follow the library; Bulma's are fainter than that.

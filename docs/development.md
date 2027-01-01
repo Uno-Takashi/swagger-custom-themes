@@ -38,6 +38,7 @@ Things worth knowing:
 | `pnpm test`                                      | The rewriting of selectors, and what every stylesheet has to be                          |
 | `pnpm test:e2e fidelity`                         | Compares each part with the library, drawn from the library's own markup                 |
 | `pnpm test:e2e pages`                            | Every state in every theme: contrast, errors in the page, and nothing wider than a phone |
+| `pnpm test:e2e mouse`                            | Links and buttons can be read while the mouse is on them                                 |
 | `pnpm test:e2e keyboard`                         | Everything the keyboard reaches shows it                                                 |
 | `THEMES=oat pnpm test:e2e --project=chromium`    | One theme in one browser                                                                 |
 | `node scripts/sheet.ts oat,bulma dark form,body` | Pictures of states in `artifacts/sheet`, to look at                                      |
