@@ -4,5 +4,13 @@
     "tabWidth": 4,
     "trailingComma": "none",
     "arrowParens": "avoid",
-    "ignorePatterns": ["dist", "pnpm-lock.yaml", ".specify", ".claude", "specs/**/checklists", "CHANGELOG.md"]
+    "ignorePatterns": [
+        "dist",
+        "pnpm-lock.yaml",
+        ".specify",
+        ".claude",
+        "specs/**/checklists",
+        "CHANGELOG.md",
+        ".devcontainer/devcontainer-lock.json"
+    ]
 }

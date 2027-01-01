@@ -34,6 +34,11 @@
         "ghcr.io/va-h/devcontainers-features/uv:1": {
             "version": "latest"
         },
+        // act runs the jobs of CI in containers of the host's Docker.
+        "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {
+            "moby": false
+        },
+        "ghcr.io/devcontainers-extra/features/act:1": {},
         "ghcr.io/anthropics/devcontainer-features/claude-code:1": {},
         // The host's Claude settings run commands through rtk.
         "ghcr.io/jsburckhardt/devcontainer-features/rtk:1": {}
@@ -44,6 +49,8 @@
         "ghcr.io/devcontainers/features/node",
         "ghcr.io/devcontainers/features/github-cli",
         "ghcr.io/va-h/devcontainers-features/uv",
+        "ghcr.io/devcontainers/features/docker-outside-of-docker",
+        "ghcr.io/devcontainers-extra/features/act",
         "ghcr.io/jsburckhardt/devcontainer-features/rtk",
         "ghcr.io/anthropics/devcontainer-features/claude-code"
     ],
