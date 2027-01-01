@@ -29,7 +29,10 @@ as a library has them. On purpose, these differ:
 | daisyUI   | The words on the main button are white in the dark scheme instead of a very light blue. "Cancel" is darker.                                                                               |
 | Oat       | The red text of a message is a little darker.                                                                                                                                             |
 | Primer    | Primer CSS 22 has no classes for labels and messages any more. They are written here, with Primer's variables. The main button is darker under the mouse in the dark scheme, not lighter. |
+| Tabler    | The gloss of the main button ends above its words.                                                                                                                                        |
 
 ## Contrast
 
-Text has at least 4.5:1 on every tested page, also on links and buttons under the mouse. Placeholders follow the library; Bulma's are fainter than that.
+Text has at least 4.5:1 on every tested page, also on links and buttons under the mouse. For that, hints in empty fields
+have the quiet text colour of the theme, which is stronger than the hints of Beer CSS, Bulma, daisyUI and Oat. Icons have at
+least 3:1, so open padlocks are not dimmed as in Swagger UI.

@@ -283,6 +283,9 @@ a:not(.nostyle, .btn, .topbar a),
 .authorization__btn {
     padding: 0 0.625rem;
 }
+.authorization__btn .unlocked {
+    opacity: 1;
+}
 .expand-operation,
 .opblock-control-arrow,
 .close-modal,
@@ -1005,4 +1008,10 @@ section.models .model-box {
         font-size: 1.5rem;
         overflow-wrap: anywhere;
     }
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--sk-muted);
+    opacity: 1;
 }

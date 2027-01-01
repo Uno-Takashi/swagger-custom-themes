@@ -13,5 +13,6 @@ export default {
     map: { ...map, ".card": [...ui.card, ui.dialog] },
     skip,
     page: { light: 'data-bs-theme="light"', dark: 'data-bs-theme="dark"' },
-    samples
+    samples,
+    differences: { primary: ["background-image"] }
 };
