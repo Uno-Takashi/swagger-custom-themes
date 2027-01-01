@@ -178,7 +178,7 @@ window.reading = (() => {
                 ? `contrast ${contrast.toFixed(2)}: ${describe(element)}${pseudo}`
                 : "";
         },
-        // Whether something reaches over the left or the right edge of the window
+        // Whether something reaches over the left or the right edge of the window, or a control over an edge that cuts it off
         spills() {
             // WebKit keeps the place of an open menu when the window changes its size
             document.body.style.display = "none";
@@ -193,9 +193,22 @@ window.reading = (() => {
                     element.checkVisibility({ opacityProperty: true, visibilityProperty: true })
                 );
             };
+            const isClipped = control => {
+                const { left, right, width } = control.getBoundingClientRect();
+                if (width <= 1 || !control.checkVisibility({ visibilityProperty: true })) return false;
+                for (let parent = control.parentElement; parent; parent = parent.parentElement) {
+                    const { overflowX } = getComputedStyle(parent);
+                    if (/auto|scroll/.test(overflowX)) return false;
+                    const edge = parent.getBoundingClientRect();
+                    if (/hidden|clip/.test(overflowX) && (left < edge.left - 1 || right > edge.right + 1))
+                        return true;
+                }
+                return false;
+            };
             return (
                 document.documentElement.scrollWidth > innerWidth ||
-                [...document.querySelectorAll("body *")].some(isCutOff)
+                [...document.querySelectorAll("body *")].some(isCutOff) ||
+                [...document.querySelectorAll("button, input, select, textarea")].some(isClipped)
             );
         },
         // Every text in the order of the document, and why it cannot be seen

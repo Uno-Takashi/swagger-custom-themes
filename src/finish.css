@@ -585,6 +585,13 @@ section.models h4:hover {
     font-size: 1rem;
     font-weight: 600;
 }
+.opblock .opblock-section-header:has(> .tab-header) {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+}
+.opblock .opblock-section-header > .tab-header {
+    flex: 1 1 auto;
+}
 .opblock .tab-header .tab-item.active h4 span::after {
     background: var(--sk-primary);
 }
