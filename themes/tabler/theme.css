@@ -26,3 +26,8 @@
         --sk-danger: color-mix(in srgb, var(--tblr-danger) 70%, #fff);
     }
 }
+.btn.execute,
+.auth-btn-wrapper .btn.authorize,
+.download-url-button {
+    background-image: linear-gradient(rgb(255 255 255 / 0.12), transparent 30%);
+}
