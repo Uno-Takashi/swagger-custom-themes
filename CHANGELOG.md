@@ -2,7 +2,7 @@
 
 All notable changes to this project are listed here. The versions follow [Semantic Versioning](https://semver.org).
 
-## Unreleased
+## 1.0.0 (2027-01-02)
 
 - The first stable version. What [Versions](https://github.com/Uno-Takashi/swagger-custom-themes/blob/main/docs/versioning.md) lists changes only with
   a new major version. Projects with 0.1.0 need no changes.

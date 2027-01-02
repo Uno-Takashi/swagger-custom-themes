@@ -1,6 +1,6 @@
 {
     "name": "swagger-custom-themes",
-    "version": "0.1.0",
+    "version": "1.0.0",
     "description": "Themes for Swagger UI from UI libraries: Ant Design, Basecoat, Beer CSS, Bootstrap, Bulma, daisyUI, Element Plus, Oat UI, Primer CSS and Tabler",
     "keywords": [
         "ant-design",

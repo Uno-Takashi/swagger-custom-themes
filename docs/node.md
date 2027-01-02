@@ -46,7 +46,7 @@ Put the theme after the stylesheet of Swagger UI:
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css" />
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-custom-themes@0/dist/bootstrap.css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-custom-themes@1/dist/bootstrap.css" />
 ```
 
 The files are also in every [release](https://github.com/Uno-Takashi/swagger-custom-themes/releases).
