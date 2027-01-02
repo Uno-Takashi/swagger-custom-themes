@@ -49,7 +49,7 @@
 - [x] T020 README, documents, pictures and licences
 - [x] T021 CI, release workflow, Dependabot and Dev Container
 - [x] T022 Swagger UI 5.0 to 5.36, Python 3.10 to 3.15 and Node.js 20 to 26 in CI
-- [ ] T023 The first version on PyPI and npm
+- [x] T023 The first version on PyPI and npm
 
 ## Phase 9: Review of the tests
 
