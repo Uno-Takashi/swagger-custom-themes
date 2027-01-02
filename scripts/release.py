@@ -1,7 +1,7 @@
 """Turns "Unreleased" in the changelog into the next version. The workflow "Release" runs it.
 
 `python scripts/release.py minor NOTES.md` writes the version and the date of today into `package.json` and the
-changelog, and the notes for GitHub into `NOTES.md`. It prints the version.
+changelog, its major version into `docs/node.md`, and the notes for GitHub into `NOTES.md`. It prints the version.
 """
 
 import argparse
@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).parents[1]
 CHANGELOG = ROOT / "CHANGELOG.md"
 PACKAGE = ROOT / "package.json"
+NODE = ROOT / "docs" / "node.md"
 VERSION = re.compile(r'^( *"version": )"(\d+)\.(\d+)\.(\d+)"', re.MULTILINE)
 NOTES = """{entry}
 
@@ -96,6 +97,9 @@ def release(bump: str, notes: Path) -> str:
     text = NOTES.format(entry=unwrap(lines[start + 1 : end]), version=version, **project())
     lines[start] = f"## {version} ({time.strftime('%Y-%m-%d', time.gmtime())})"
     PACKAGE.write_text(VERSION.sub(rf'\g<1>"{version}"', package, count=1), encoding="utf-8")
+    major = version.partition(".")[0]
+    guide = re.sub(r"(swagger-custom-themes@)\d+", rf"\g<1>{major}", NODE.read_text(encoding="utf-8"))
+    NODE.write_text(guide, encoding="utf-8")
     CHANGELOG.write_text("\n".join(lines), encoding="utf-8")
     notes.write_text(text, encoding="utf-8")
     return version
