@@ -45,7 +45,7 @@ classifiers = [
 
 [project.urls]
 Documentation = "https://github.com/Uno-Takashi/swagger-custom-themes/tree/main/docs"
-Preview = "https://uno-takashi.github.io/swagger-custom-themes/"
+Preview = "https://swagger-custom-themes.u-not.app/"
 Changelog = "https://github.com/Uno-Takashi/swagger-custom-themes/blob/main/CHANGELOG.md"
 Source = "https://github.com/Uno-Takashi/swagger-custom-themes"
 Issues = "https://github.com/Uno-Takashi/swagger-custom-themes/issues"
